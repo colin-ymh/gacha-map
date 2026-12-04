@@ -376,6 +376,8 @@ npm run generate:gacha-product-ko-names -- --dry-run --limit=5
 
 활성 매장의 확인된 네이버 플레이스·Instagram 연결만 반환한다. 발견 후보, 미연결, 검수/거절 상태는 공개하지 않는다. 프로필 연결은 사업자 소유권 인증이나 상품·가격 검증을 의미하지 않는다.
 
+Collector가 연결한 Instagram은 같은 원문 URL의 네이버 부모 연결이 verified일 때만 공개한다. 부모 연결을 검수 보류하면 종속 Instagram도 공개에서 제외한다. 수동 검증한 Instagram 연결은 독립 근거로 유지한다.
+
 응답: `{ shop_id: string, profiles: ShopExternalProfile[] }` (최대 2개).
 각 프로필은 `provider` (`naver`/`instagram`), 정확한 `profile_url`, `username`, `display_name`, `biography`, `address`, `category`, `image_url`, `website_url`, `last_verified_at`, `is_shared`를 포함한다. 선택적인 소개/이미지/웹사이트는 `null`일 수 있다. `last_verified_at`은 지점 연결 근거 확인 시각이며 메타데이터를 읽었다는 이유로 갱신하지 않는다. 공용 인스타 계정은 여러 매장에 연결될 수 있으며 `is_shared=true`다.
 
