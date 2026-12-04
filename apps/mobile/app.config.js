@@ -4,6 +4,17 @@ const {
   withAndroidManifest,
 } = require("expo/config-plugins");
 
+function withAndroidBackNavigationFix(config) {
+  return withAndroidManifest(config, (mod) => {
+    const app = mod.modResults.manifest.application?.[0];
+    if (app) {
+      // RN 0.79 handles system back through the legacy onBackPressed path.
+      app.$["android:enableOnBackInvokedCallback"] = "false";
+    }
+    return mod;
+  });
+}
+
 function withNaverMapKeyFix(config) {
   const key = process.env.NAVER_MAP_CLIENT_ID || "";
   return withAndroidManifest(config, (mod) => {
@@ -102,6 +113,8 @@ module.exports = ({ config }) => {
         "expo-build-properties",
         {
           android: {
+            compileSdkVersion: 36,
+            targetSdkVersion: 36,
             extraMavenRepos: ["https://repository.map.naver.com/archive/maven"],
           },
         },
@@ -148,6 +161,8 @@ module.exports = ({ config }) => {
   };
 
   return withExpoAutolinkingFix(
-    withAndroidBrowserFix(withNaverMapKeyFix(appConfig)),
+    withAndroidBrowserFix(
+      withAndroidBackNavigationFix(withNaverMapKeyFix(appConfig)),
+    ),
   );
 };

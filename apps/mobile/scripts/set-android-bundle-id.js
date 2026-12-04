@@ -22,8 +22,25 @@ gradle = gradle.replace(
   /applicationId 'com\.gachamap\.app\.dev'/,
   "applicationId 'com.gachamap.app'",
 );
+const stringsPath = path.join(
+  __dirname,
+  "..",
+  "android",
+  "app",
+  "src",
+  "main",
+  "res",
+  "values",
+  "strings.xml",
+);
+const strings = fs.readFileSync(stringsPath, "utf8");
+const appNamePattern = /(<string\s+name="app_name"[^>]*>)[^<]*(<\/string>)/;
+if (!appNamePattern.test(strings)) {
+  throw new Error("Missing Android app_name resource for production build");
+}
 fs.writeFileSync(buildGradlePath, gradle);
+fs.writeFileSync(stringsPath, strings.replace(appNamePattern, "$1GachaMap$2"));
 
 console.log(
-  "[eas-build-pre-install] production build: applicationId -> com.gachamap.app",
+  "[eas-build-pre-install] production build: applicationId -> com.gachamap.app, name -> GachaMap",
 );
