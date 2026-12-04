@@ -1,36 +1,69 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Gacha Map
 
-## Getting Started
+가챠 매장과 상품 정보를 한곳에서 찾는 웹·모바일 서비스입니다.
 
-First, run the development server:
+## 주요 기능
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+- **매장 탐색** — 지도와 현재 위치를 기반으로 주변 가챠 매장 찾기
+- **상품 검색** — 상품명과 별칭으로 가챠 상품 탐색
+- **리뷰와 제보** — 매장 리뷰와 상품·매장 정보 제보
+- **운영 도구** — 웹 관리자·점주 페이지에서 매장과 상품 정보 관리
+
+## 기술 스택
+
+| 영역 | 기술 |
+| --- | --- |
+| 웹 | TypeScript · Next.js · React · styled-components |
+| 모바일 | TypeScript · Expo · React Native · Expo Router |
+| 상태 관리 | Redux Toolkit |
+| 데이터·인증 | Supabase · PostgreSQL |
+| 지도 | Naver Maps |
+| 테스트·운영 | Vitest · GitHub Actions · Sentry |
+
+## 프로젝트 구성
+
+```text
+apps/web/          웹 관리자·점주 도구 및 API
+apps/mobile/       Expo 모바일 앱
+packages/shared/   공유 타입·API 로직·유틸리티
+supabase/          데이터베이스 관련 코드와 마이그레이션
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## 로컬 개발
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+pnpm을 사용합니다. 실행 전 각 앱에 필요한 환경 변수와 외부 서비스 설정을 별도로 준비해야 합니다.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```sh
+pnpm install --frozen-lockfile
 
-## Learn More
+# 웹: http://localhost:3000
+pnpm --filter @gacha-map/web dev
 
-To learn more about Next.js, take a look at the following resources:
+# 모바일: Expo 개발 서버
+pnpm --filter @gacha-map/mobile start
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+모바일의 지도 등 네이티브 기능은 플랫폼 개발 환경과 개발 빌드가 필요합니다.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## 검증
 
-## Deploy on Vercel
+```sh
+# 웹
+pnpm --filter @gacha-map/web typecheck
+pnpm --filter @gacha-map/web lint
+pnpm --filter @gacha-map/web test:run
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+# 모바일
+pnpm --filter @gacha-map/mobile typecheck
+pnpm --filter @gacha-map/mobile lint
+```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## 개발 문서
+
+- [프로젝트 작업 규칙](AGENTS.md)
+- [개발 워크플로](docs/codex/workflows.md)
+- [프런트엔드 규칙](docs/frontend-rules.md)
+- [API 계약](docs/api-contracts.md)
+- [다국어 규칙](docs/i18n-rules.md)
+
+제품 명세는 Notion, UI 디자인은 Penpot에서 관리합니다.
