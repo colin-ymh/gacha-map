@@ -263,3 +263,5 @@ hidden / archived (관리자에 의해 숨김 또는 보관)
 승인 후 dev/prod에 적용한 migration `20261204005020_shop_external_profiles.sql`과 등록 방어 보완 `20261204005022_shop_profile_registration_guard.sql`로 관리한다. `(shop_id,provider)` 복합 PK로 현재 네이버/Instagram 연결·동일성 근거·재확인 시점·수집 접근 상태를 관리한다. 테이블은 RLS + anon/authenticated 권한 제거로 비공개이며, 공개 조회는 서버 전용 `get_shop_external_profiles(uuid)`가 verified 필드만 반환한다.
 
 `register_collected_shop_with_profiles(jsonb)`는 신규 수집 매장과 두 공급자 연결 대기 행을 같은 트랜잭션에 생성한다. 기존 사업자/관리자 수동 결정과 거절 상태는 자동 수집이 덮어쓰지 않는다. 네이버 고유 ID 변경은 검수로 보류하며, 동일 Instagram 계정의 복수 매장 연결은 허용한다. `content_retry_at`은 Meta 조회 불가 재시도이며 프로필 동일성 확인 시각과 분리한다. `metadata_checked_at`은 이름/소개/이미지 조회 시각이며 사업자 인증과 무관하다.
+
+검토 보완 migration `20261204064254_shop_profile_review_guards.sql`, `20261204064447_shop_profile_retry_replay_guard.sql`은 Unicode NFKC 정규화와 주소 문자·숫자·하이픈 토큰 경계를 TS/SQL에서 일치시킨다. `shop_profile_identity(text,boolean)`는 service_role 전용이다. 저장 함수의 `stale`은 새 성공·보류·재시도 상태보다 오래된 응답을 뜻하며 승인으로 취급하지 않는다. 재시도 RPC는 선택적 `p_observed_at`을 받는 5인자 서명으로 바뀌었고 기존 4인자 호출도 기본값으로 지원한다. 최신 확인/갱신보다 오래된 실패는 기존 상태를 변경하지 않는다. Collector Instagram 공개는 verified 네이버 부모와 같은 source URL을 요구하며 수동 연결은 독립적으로 유지한다.
