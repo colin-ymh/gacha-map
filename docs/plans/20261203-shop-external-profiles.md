@@ -139,3 +139,9 @@
 - New source queue entries have priority over historical backlog. Negative results have retry deadlines, approved/manual decisions are protected, profile identity changes cannot become approved on a second replay. Provider link ambiguity remains held even when only one of multiple matching listings has an Instagram URL.
 - Final Collector suite: 41 files/414 tests; changed profile modules pass strict TypeScript including noUncheckedIndexedAccess, promotion passes supported strict options. Baseline group-candidates.ts still has nine existing errors with the extra noUncheckedIndexedAccess flag. Web suite 65 files/431 tests, web/mobile types and web lint passed (seven existing warnings).
 - API and Collector publishing plus wider backfill are next. Native UI remains blocked on the Penpot design gate; do not claim app-screen completion from stored links/API alone.
+
+## Operational verification progress
+- Collector PR #18 merged as d09279ab9f3bb019be8520d795f492405306178c. Enabled the approved SHOP_PROFILE_SYNC_ENABLED repository variable and dispatched a live-save workflow for hosted-runner verification.
+- Additional bounded backfill completed: 100 shops attempted, 92 Naver links and 44 Instagram links, 192 HTTP requests. Across the first 120 shops, the registry contains 111 verified Naver links and 63 verified Instagram links. Missing/ambiguous provider evidence remains unlinked with retry deadlines.
+- Shop master data remained unchanged: 1774 total rows and fingerprint b78ecb7b20968e16145e2200b6b16026 before and after the production backfill.
+- App preview build passed. PR #77 requires the three GitHub CI jobs before merging; do not bypass required checks. Production API deployment verification is pending that gate.
