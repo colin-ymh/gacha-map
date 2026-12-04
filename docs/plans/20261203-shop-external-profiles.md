@@ -145,3 +145,9 @@
 - Additional bounded backfill completed: 100 shops attempted, 92 Naver links and 44 Instagram links, 192 HTTP requests. Across the first 120 shops, the registry contains 111 verified Naver links and 63 verified Instagram links. Missing/ambiguous provider evidence remains unlinked with retry deadlines.
 - Shop master data remained unchanged: 1774 total rows and fingerprint b78ecb7b20968e16145e2200b6b16026 before and after the production backfill.
 - App preview build passed. PR #77 requires the three GitHub CI jobs before merging; do not bypass required checks. Production API deployment verification is pending that gate.
+
+## Address-alias rollout verification
+- Actual public evidence for 지구오락실 부산진구 동천로85번길 36 confirmed Place 2146271534, but the shop stored 부산 while Naver returned 부산광역시. Strict full-string comparison rejected this equivalent address.
+- Normalize only explicit province aliases in both Collector and the existing server upsert function. District, road, building, floor/unit and <=100m checks remain required. No new table/function or privilege is added.
+- Migration 20261204040401_shop_profile_address_aliases applied and rollback SQL regressions passed dev first, then production. Alias acceptance and different-unit rejection are covered. Collector full suite: 41 files/416 tests; changed modules strict TypeScript pass.
+- App PR #77 is deployed; real public profile and Instagram metadata responses and HTTP 400 for invalid IDs were verified. Collector PRs #18/#19 are merged; hosted profile job 144766695340 passed. SHOP_PROFILE_SYNC_ENABLED=true remains enabled. Native UI/Penpot and the remaining historical backfill are not complete.

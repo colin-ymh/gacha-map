@@ -40,6 +40,11 @@ BEGIN
     'checked_at',now(),'next_check_at',now()+interval '14 days');
   IF public.upsert_collected_shop_profile(v_base)<>'saved' THEN RAISE EXCEPTION 'Naver profile initial save failed'; END IF;
   IF public.upsert_collected_shop_profile(v_base)<>'unchanged' THEN RAISE EXCEPTION 'Naver profile replay not idempotent'; END IF;
+  IF public.upsert_collected_shop_profile(v_base||jsonb_build_object('source_address','서울 검증로 123 101호'))<>'unchanged' THEN RAISE EXCEPTION 'Equivalent province alias rejected'; END IF;
+  BEGIN
+    PERFORM public.upsert_collected_shop_profile(v_base||jsonb_build_object('source_address','서울 검증로 123 102호'));
+    RAISE EXCEPTION 'Different unit accepted through alias';
+  EXCEPTION WHEN raise_exception THEN IF SQLERRM='Different unit accepted through alias' THEN RAISE; END IF; END;
   IF (SELECT count(*) FROM public.get_shop_external_profiles(v_shop))<>1 THEN RAISE EXCEPTION 'Verified public profile missing'; END IF;
   IF EXISTS(SELECT 1 FROM public.get_shop_external_profiles(v_shop) p WHERE to_jsonb(p)?'source_fingerprint' OR to_jsonb(p)?'pending_profile') THEN
     RAISE EXCEPTION 'Private evidence exposed';
