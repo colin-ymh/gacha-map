@@ -139,6 +139,20 @@ export interface ShopDetail {
   wishlist_count?: number;
 }
 
+export interface ShopExternalProfile {
+  provider: "naver" | "instagram";
+  profile_url: string;
+  username: string | null;
+  display_name: string | null;
+  biography: string | null;
+  address: string | null;
+  category: string | null;
+  image_url: string | null;
+  website_url: string | null;
+  last_verified_at: string;
+  is_shared: boolean;
+}
+
 export interface AdminShopItem {
   id: string;
   name: string;

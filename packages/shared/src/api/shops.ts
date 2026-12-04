@@ -4,6 +4,7 @@ import type {
   Bounds,
   TileRange,
   SortOption,
+  ShopExternalProfile,
 } from "../types";
 
 export interface FetchShopsParams {
@@ -64,4 +65,11 @@ export async function fetchShopDetail(
   if (!res.ok) throw new Error(`fetchShopDetail failed: ${res.status}`);
   const { shop } = await res.json();
   return shop as ShopDetail;
+}
+
+export async function fetchShopExternalProfiles(baseUrl: string, id: string, signal?: AbortSignal): Promise<ShopExternalProfile[]> {
+  const response = await fetch(`${baseUrl}/api/shops/${encodeURIComponent(id)}/external-profiles`, signal ? { signal } : undefined);
+  if (!response.ok) throw new Error(`fetchShopExternalProfiles failed: ${response.status}`);
+  const { profiles } = await response.json();
+  return profiles as ShopExternalProfile[];
 }
