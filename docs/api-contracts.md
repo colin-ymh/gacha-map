@@ -372,6 +372,15 @@ npm run generate:gacha-product-ko-names -- --dry-run --limit=5
 
 번호는 필터링한 배열의 index가 아니라 저장된 양의 정수 `sort_order`를 사용한다. 유효한 번호가 없으면 `구성품`을 반환한다. `roll-stats`와 `collection`의 `variantNameKo`, 공개 공유 화면과 OG 이미지도 같은 규칙을 쓴다. 공유 화면의 번호 문구는 해당 locale로 표시한다. 원문 이름이 없는 구성품은 정상 상태이며 이미지에서 임의 이름을 생성하지 않는다. 상품 대표명의 한국어 번역 정책은 유지한다.
 
+### `GET /api/shops/[id]/external-profiles`
+
+활성 매장의 확인된 네이버 플레이스·Instagram 연결만 반환한다. 발견 후보, 미연결, 검수/거절 상태는 공개하지 않는다. 프로필 연결은 사업자 소유권 인증이나 상품·가격 검증을 의미하지 않는다.
+
+응답: `{ shop_id: string, profiles: ShopExternalProfile[] }` (최대 2개).
+각 프로필은 `provider` (`naver`/`instagram`), 정확한 `profile_url`, `username`, `display_name`, `biography`, `address`, `category`, `image_url`, `website_url`, `last_verified_at`, `is_shared`를 포함한다. 선택적인 소개/이미지/웹사이트는 `null`일 수 있다. `last_verified_at`은 지점 연결 근거 확인 시각이며 메타데이터를 읽었다는 이유로 갱신하지 않는다. 공용 인스타 계정은 여러 매장에 연결될 수 있으며 `is_shared=true`다.
+
+`400`: 잘못된 매장 ID. `404`: 미존재/비활성 매장. `503`: 저장소/스키마 장애(빈 목록 성공으로 대체하지 않음). 연결이 없는 정상 매장은 `200`과 빈 배열이다. 성공 응답은 `no-store`. 원본 근거, 대기 제안, 거절 사유, 내부 source key/해시 및 수집 재시도 상태는 서버 전용이며 공개하지 않는다.
+
 ### `GET /api/shops/[id]/instagram-products`
 
 샵의 최근 14일 Instagram 상품 공지를 별도 출처로 조회한다. `limit`은 1~50 정수(기본 20)이며 활성 매장만 조회한다. 기존 사업자 등록/사용자 제보 목록은 수정하지 않는다. 신규 스키마 운영 적용 전에는 배포하지 않는다.

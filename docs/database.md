@@ -257,3 +257,9 @@ hidden / archived (관리자에 의해 숨김 또는 보관)
 | `gacha_product_sources_source_key`             | `gacha_product_sources(source_name, source_product_key)`       | 출처별 중복 방지                |
 | `gacha_product_name_candidates_primary_key`    | `gacha_product_name_candidates(product_id, locale)`            | 대표 한국어명 중복 방지         |
 | `shop_gacha_products_shop_id_idx`              | `shop_gacha_products(shop_id)`                                 | 샵별 보유 상품 조회             |
+
+### `shop_external_profiles` — 매장별 외부 프로필과 수집 연결 상태
+
+승인 후 dev/prod에 적용한 migration `20261204005020_shop_external_profiles.sql`과 등록 방어 보완 `20261204005022_shop_profile_registration_guard.sql`로 관리한다. `(shop_id,provider)` 복합 PK로 현재 네이버/Instagram 연결·동일성 근거·재확인 시점·수집 접근 상태를 관리한다. 테이블은 RLS + anon/authenticated 권한 제거로 비공개이며, 공개 조회는 서버 전용 `get_shop_external_profiles(uuid)`가 verified 필드만 반환한다.
+
+`register_collected_shop_with_profiles(jsonb)`는 신규 수집 매장과 두 공급자 연결 대기 행을 같은 트랜잭션에 생성한다. 기존 사업자/관리자 수동 결정과 거절 상태는 자동 수집이 덮어쓰지 않는다. 네이버 고유 ID 변경은 검수로 보류하며, 동일 Instagram 계정의 복수 매장 연결은 허용한다. `content_retry_at`은 Meta 조회 불가 재시도이며 프로필 동일성 확인 시각과 분리한다. `metadata_checked_at`은 이름/소개/이미지 조회 시각이며 사업자 인증과 무관하다.
