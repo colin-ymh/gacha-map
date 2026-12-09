@@ -17,7 +17,7 @@ function isSafeReturnUrl(url: string, origin: string): boolean {
 export async function GET(request: NextRequest) {
   const { searchParams, origin } = new URL(request.url);
   const code = searchParams.get("code");
-  const rawNext = searchParams.get("next") ?? "/";
+  const rawNext = searchParams.get("returnUrl") ?? searchParams.get("next") ?? "/";
   const next =
     rawNext && isSafeReturnUrl(rawNext, origin)
       ? new URL(rawNext, origin).pathname + new URL(rawNext, origin).search

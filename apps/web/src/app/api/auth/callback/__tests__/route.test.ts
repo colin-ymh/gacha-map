@@ -81,3 +81,22 @@ describe("GET /api/auth/callback", () => {
     expect(res.headers.get("location")).not.toContain("evil.com");
   });
 });
+
+describe("신청 링크 로그인 복귀", () => {
+  it.each([
+    "/ko/shop-application",
+    "/ko/shop-application?shopId=11111111-1111-4111-8111-111111111111",
+  ])("returnUrl을 유지한다: %s", async (returnUrl) => {
+    mockExchangeCodeForSession.mockResolvedValueOnce({ error: null });
+    const { GET } = await import("../route");
+    const res = await GET(makeRequest({ code: "code", returnUrl }));
+    expect(res.headers.get("location")).toBe(`http://localhost${returnUrl}`);
+  });
+
+  it.each(["https://evil.com/apply", "//evil.com/apply", "javascript:alert(1)"])("외부 returnUrl을 차단한다: %s", async (returnUrl) => {
+    mockExchangeCodeForSession.mockResolvedValueOnce({ error: null });
+    const { GET } = await import("../route");
+    const res = await GET(makeRequest({ code: "code", returnUrl }));
+    expect(res.headers.get("location")).toBe("http://localhost/");
+  });
+});
