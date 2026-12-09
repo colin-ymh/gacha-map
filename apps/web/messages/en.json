@@ -343,6 +343,7 @@
     "effectiveDate": "Effective date: April 17, 2026"
   },
   "shopApplication": {
+    "candidateLoading": "Searching for existing shops…",
     "candidateHeading": "Are you the owner of this shop?",
     "candidateError": "Could not look up existing shops.",
     "candidateRetry": "Try again",

@@ -303,6 +303,7 @@
     "effectiveDate": "生效日期: 2026年4月17日"
   },
   "shopApplication": {
+    "candidateLoading": "正在搜索已有店铺…",
     "candidateHeading": "请问您是这家店的店主吗？",
     "candidateError": "无法查找已登记店铺。",
     "candidateRetry": "重试",

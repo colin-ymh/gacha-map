@@ -305,6 +305,7 @@
     "effectiveDate": "施行日: 2026年4月17日"
   },
   "shopApplication": {
+    "candidateLoading": "既存の店舗を検索しています…",
     "candidateHeading": "こちらのお店のオーナーですか？",
     "candidateError": "登録済みの店舗を検索できませんでした。",
     "candidateRetry": "再試行",

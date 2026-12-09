@@ -12,6 +12,12 @@ const Panel = styled.section`
   gap: 16px;
   padding: 16px;
   color: ${({ theme }) => theme.colors.gray900};
+
+  @media (max-width: 767px) {
+    input {
+      font-size: ${({ theme }) => theme.fontSize.base};
+    }
+  }
 `;
 const ShopButton = styled.button`
   display: grid;
@@ -31,7 +37,7 @@ interface Props {
   search?: {
     query: string;
     onChange: (value: string) => void;
-    candidates: { items: ShopApplicationCandidate[]; failed: boolean; retry: () => void };
+    candidates: { items: ShopApplicationCandidate[]; failed: boolean; loading: boolean; retry: () => void };
     onSelect: (id: string) => void;
   };
 }
@@ -46,6 +52,7 @@ export default function ShopApplicationLinkView({ reason, onRetry, search }: Pro
       <label htmlFor="application-shop-search">{t("searchShop")}</label>
       <Input id="application-shop-search" value={search.query} onChange={(e) => search.onChange(e.target.value)} placeholder={t("shopNamePlaceholder")} />
       <p>{t("searchShopHint")}</p>
+      {search.candidates.loading && <p role="status">{t("candidateLoading")}</p>}
       {search.candidates.failed && <>
         <p role="status">{t("candidateError")}</p>
         <Button onClick={search.candidates.retry}>{t("candidateRetry")}</Button>
