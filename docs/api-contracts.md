@@ -582,7 +582,7 @@ interface GachaCollectionVariant {
 
 ### `GET /api/auth/callback`
 
-Supabase PKCE 콜백 (Google OAuth). `?code=` 파라미터를 세션으로 교환 후 홈으로 리다이렉트.
+Supabase PKCE 콜백 (Google·Apple OAuth). `?code=` 파라미터를 세션으로 교환한다. `returnUrl`을 우선 사용하고 기존 `next`도 지원한다. 동일 오리진 경로와 쿼리(예: `/ko/shop-application?shopId=<UUID>`)를 보존하고, 외부 URL 또는 생략 시 `/`로 이동한다.
 
 ### `GET /api/auth/kakao`
 

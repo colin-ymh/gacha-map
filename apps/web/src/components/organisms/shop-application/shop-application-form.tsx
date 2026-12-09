@@ -60,6 +60,7 @@ const ERROR_CODE_KEYS: Record<string, string> = {
   too_many_documents: "errorTooManyDocuments",
   document_upload_failed: "errorDocumentUploadFailed",
   profanity: "errorProfanity",
+  duplicate_pending: "errorDuplicate",
 };
 
 /** business-docs 버킷과 동일한 상한 (apps/web/src/app/api/shop-applications/route.ts). */
@@ -96,6 +97,7 @@ const ShopApplicationForm = ({
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitSuccess, setSubmitSuccess] = useState(false);
+  const submissionLock = useRef(false);
   const [submitError, setSubmitError] = useState("");
   const candidates = useShopApplicationCandidates(
     shopNameInput,
@@ -286,7 +288,8 @@ const ShopApplicationForm = ({
   const handleSubmit = useCallback(
     async (e: React.FormEvent) => {
       e.preventDefault();
-      if (!validate()) return;
+      if (submissionLock.current || submitSuccess || !validate()) return;
+      submissionLock.current = true;
 
       setIsSubmitting(true);
       setSubmitError("");
@@ -339,11 +342,13 @@ const ShopApplicationForm = ({
       } catch {
         setSubmitError(t("error"));
       } finally {
+        submissionLock.current = false;
         setIsSubmitting(false);
       }
     },
     [
       validate,
+      submitSuccess,
       isClaim,
       targetShopId,
       bizReg,

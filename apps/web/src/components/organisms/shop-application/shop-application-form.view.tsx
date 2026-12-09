@@ -514,6 +514,25 @@ const ShopApplicationFormView = ({
     hadSelectedCandidate.current = hasSelectedCandidate;
   }, [hasSelectedCandidate]);
 
+  if (submitSuccess) {
+    return (
+      <Container>
+        <Form as="section" role="status">
+          <h1>{t("receiptTitle")}</h1>
+          {shopName && (
+            <ShopCard>
+              <ShopCardName>{shopName}</ShopCardName>
+              {shopAddress && <ShopCardAddress>{shopAddress}</ShopCardAddress>}
+            </ShopCard>
+          )}
+          <SuccessMessage>{t("success")}</SuccessMessage>
+          <InfoBox>{t("receiptPending")}</InfoBox>
+          <Button onClick={onBack}>{t("receiptConfirm")}</Button>
+        </Form>
+      </Container>
+    );
+  }
+
   return (
     <Container>
       <TopBar>
@@ -800,7 +819,6 @@ const ShopApplicationFormView = ({
         >
           {isClaim ? t("submitClaim") : t("submitNew")}
         </Button>
-        {submitSuccess && <SuccessMessage>{t("success")}</SuccessMessage>}
         {submitError && <SubmitErrorMessage>{submitError}</SubmitErrorMessage>}
       </Footer>
     </Container>
