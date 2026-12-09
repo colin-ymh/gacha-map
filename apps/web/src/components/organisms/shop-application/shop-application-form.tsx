@@ -103,6 +103,7 @@ const ShopApplicationForm = ({
     shopNameInput,
     !isClaim && !composingName && !submitSuccess,
     lookupShops,
+    150,
   );
 
   const [coords, setCoords] = useState<Coords | null>(null);

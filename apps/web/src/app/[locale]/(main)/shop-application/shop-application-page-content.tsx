@@ -55,6 +55,7 @@ export default function ShopApplicationPageContent({
     query,
     auth === "user" && state.status !== "ready",
     searchShops,
+    150,
   );
 
   useEffect(() => {

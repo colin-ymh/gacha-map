@@ -23,6 +23,12 @@ const Container = styled.div`
   flex-direction: column;
   height: 100%;
   overflow-y: auto;
+
+  @media (max-width: 767px) {
+    input, textarea {
+      font-size: ${({ theme }) => theme.fontSize.base};
+    }
+  }
 `;
 
 const TopBar = styled.div`
@@ -644,9 +650,11 @@ const ShopApplicationFormView = ({
                   placeholder={t("shopNamePlaceholder")}
                   maxLength={100}
                 />
-                {nameFocused && (candidates.items.length > 0 || candidates.failed) && (
-                  <CandidatePanel>
-                    {candidates.failed ? (
+                {nameFocused && (candidates.loading || candidates.items.length > 0 || candidates.failed) && (
+                  <CandidatePanel aria-busy={candidates.loading}>
+                    {candidates.loading ? (
+                      <ShopCardAddress role="status">{t("candidateLoading")}</ShopCardAddress>
+                    ) : candidates.failed ? (
                       <>
                         <ShopCardAddress role="status">{t("candidateError")}</ShopCardAddress>
                         <CandidateAction type="button" onClick={candidates.retry}>

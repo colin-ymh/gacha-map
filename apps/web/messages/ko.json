@@ -343,6 +343,7 @@
     "effectiveDate": "시행일: 2026년 4월 17일"
   },
   "shopApplication": {
+    "candidateLoading": "기존 매장을 찾고 있어요…",
     "candidateHeading": "혹시 이 샵의 사장님이신가요?",
     "candidateError": "기존 샵을 불러오지 못했어요.",
     "candidateRetry": "다시 시도",
