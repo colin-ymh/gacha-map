@@ -1,4 +1,8 @@
-# Gacha Map Codex Instructions
+# Gacha Map 프로젝트 작업 지침
+
+## 작업 시작
+
+요청이 바꾸는 사용자 동작과 완료를 확인할 방법을 먼저 정한다. 변경 대상과 가장 가까운 코드·테스트·문서부터 확인하고, 공유 계약이나 호출부에 영향이 있을 때 탐색 범위를 넓힌다.
 
 ## Language
 - Respond in Korean by default.
@@ -78,45 +82,11 @@
 - The intended project MCP inventory source is `.mcp.json`, when present. Verify actual tool availability separately; a documentation entry does not establish a connection. See `docs/codex/setup.md` for the current audit and `.codex/mcp.md` for the legacy inventory.
 - Do not duplicate MCP tokens or secrets into additional files.
 - Notion, Penpot, Supabase, Slack, and Android Debug Bridge MCP work must be coordinated by the main session.
-- If a subagent produces a `Slack summary:` line, the main session is responsible for posting it to Slack.
+- When Slack delivery is authorized for the task, the main session posts the summaries using the channels in `docs/workflow.md`.
 
-## Codex Subagent Rule
-- Claude Code agent definitions were ported to `.codex/agents/`. Also read `docs/codex/agent-additions.md` for constraints omitted from those condensed roles.
-- Codex subagents do not automatically inherit those files. When delegating, the main session should read the relevant `.codex/agents/<agent>.md` file and include its role, scope, constraints, and completion report format in the subagent prompt.
-- Delegate only bounded work with clear ownership. Keep MCP-dependent, secret-dependent, schema-risky, or coordination-heavy work in the main session.
-- Recommended mapping:
-  - `product-agent`: feature purpose, MVP scope, user flow, screen-level planning.
-  - `uiux-agent`: screen structure, information hierarchy, usability, Penpot-oriented UX review.
-  - `frontend-agent`: UI implementation, Atomic Design, MVVM, Redux, styled-components, i18n.
-  - `backend-agent`: Supabase, API routes, server actions, response contracts, safe data flow.
-  - `map-agent`: map SDK, markers, map/list synchronization, map state flow.
-  - `qa-agent`: post-implementation review, regressions, i18n, state, styling, missing states.
-  - `manager-agent`: task decomposition and result consolidation; use sparingly because the main Codex session is already the coordinator.
+## Delegation
 
-## Orchestration Rule
-- The main session acts as the coordinator for multi-step work.
-- For large tasks, the main session should:
-  - break the work into smaller tasks,
-  - decide which agent should handle each task,
-  - identify dependencies and parallel work,
-  - collect results,
-  - review whether each result is ready for the next step.
-
-## Subagent Reporting Rule
-- Every delegated implementation agent must finish with:
-
-```text
-- Changed files: <file list>
-- Reason: <reason>
-- Risks: <risks or confirmation needed>
-- Suggested commit message: <commit message>
-- Slack summary: [<agent name>] <one-line summary>
-```
-
-- Every delegated planning or review agent must include a final `Slack summary:` line.
-- If the report does not include `Slack summary:`, ask the subagent to report again.
-- Intermediate summaries using `[agent-name]` are intended for `#dev-log`.
-- Final consolidated summaries are intended for `#general`.
+- Before delegating, read [the handoff and reporting rules](docs/workflow.md) and the relevant role. The main session owns dependencies, MCP work, and final verification.
 
 ## Mobile/PC Component Reuse Rule
 - New web work defaults to admin/shop-manager tools; confirm ambiguous scope against the Notion spec. Do not invest in parity for consumer web screens scheduled for removal.

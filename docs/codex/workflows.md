@@ -1,6 +1,6 @@
-# Codex Workflows
+# 작업별 실행 절차
 
-These are repository instructions, not registered slash commands or executable hooks. The main session reads the relevant section when the user requests the equivalent task. `AGENTS.md` takes precedence over legacy Claude commands and conflicting workflow docs.
+Codex와 Claude Code가 공유하는 절차다. 요청에 해당하는 절과 변경 범위에 맞는 검증 항목을 사용한다. Claude 명령은 이 문서의 같은 이름의 절을 참조한다.
 
 ## Checks after a meaningful change
 
@@ -16,11 +16,11 @@ These are repository instructions, not registered slash commands or executable h
 
 ## plan-feature
 
-Read `AGENTS.md`, `docs/workflow.md`, `docs/architecture.md`, and relevant domain docs. `docs/features.md` is absent; do not treat it as a source. UI requirements come from Notion and designs from Penpot. Stay in planning scope until implementation is requested. Record goal, scope/non-scope, relevant files, steps, risks, success criteria, adversarial review, and final plan in `docs/plans/` as specified in `AGENTS.md`.
+Read `AGENTS.md`, `docs/workflow.md`, `docs/architecture.md`, and relevant domain docs. UI requirements come from Notion and designs from Penpot. Stay in planning scope until implementation is requested. Record goal, scope/non-scope, relevant files, steps, risks, success criteria, adversarial review, and final plan in `docs/plans/` as specified in `AGENTS.md`.
 
 ## write-tests
 
-Inspect target code and existing tests first. Describe the targeted behavior and intended cases, then update existing suites where possible. Prioritize happy paths, loading/empty/error states, regressions, and selection/data consistency between map and list. Use the existing runner and non-watch checks. Report coverage and remaining gaps in the normal change report.
+Inspect target code and existing tests first. Describe the targeted behavior and intended cases, then update existing suites where possible. Prioritize happy paths, loading/empty/error states, regressions, and selection/data consistency between map and list. For map/list changes, check selection in both directions, shared shop data, and selection after a rerender. Use the existing runner and non-watch checks. Report coverage and remaining gaps in the normal change report.
 
 ## prepare-commit
 
