@@ -4,19 +4,20 @@ import PageShell from "@/components/templates/common/page-shell";
 import ShopApplicationPageContent from "./shop-application-page-content";
 
 interface Props {
-  searchParams: Promise<{ shopId?: string }>;
+  searchParams: Promise<{ shopId?: string | string[] }>;
 }
 
-export async function generateMetadata(): Promise<Metadata> {
+export async function generateMetadata({ searchParams }: Props): Promise<Metadata> {
   const t = await getTranslations("shopApplication");
-  return { title: t("titleNew") };
+  const { shopId } = await searchParams;
+  return { title: t(shopId === undefined ? "titleNew" : "titleClaim") };
 }
 
 export default async function ShopApplicationPage({ searchParams }: Props) {
   const { shopId } = await searchParams;
   return (
     <PageShell>
-      <ShopApplicationPageContent shopId={shopId} />
+      <ShopApplicationPageContent shopId={Array.isArray(shopId) ? "" : shopId} />
     </PageShell>
   );
 }

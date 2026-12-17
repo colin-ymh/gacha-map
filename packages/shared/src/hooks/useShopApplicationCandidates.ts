@@ -13,6 +13,7 @@ export function useShopApplicationCandidates(
   name: string,
   enabled: boolean,
   lookup: (query: string, signal: AbortSignal) => Promise<ShopApplicationCandidate[]>,
+  debounceMs = 300,
 ) {
   const query = name.trim();
   const [attempt, setAttempt] = useState(0);
@@ -36,12 +37,12 @@ export function useShopApplicationCandidates(
       } catch {
         if (!signal.aborted) setResult({ query, attempt, items: [], failed: true });
       }
-    }, 300);
+    }, debounceMs);
     return () => {
       clearTimeout(timer);
       controller.abort();
     };
-  }, [active, attempt, lookup, query]);
+  }, [active, attempt, debounceMs, lookup, query]);
 
   const current = active && result?.query === query && result.attempt === attempt
     ? result
@@ -49,6 +50,7 @@ export function useShopApplicationCandidates(
   return {
     items: current?.items.filter((shop) => shop.claimable).slice(0, 2) ?? [],
     failed: current?.failed ?? false,
+    loading: active && !current,
     retry: () => setAttempt((value) => value + 1),
   };
 }
