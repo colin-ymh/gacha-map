@@ -1,0 +1,117 @@
+{
+  "version": 1,
+  "verifiedAt": "2026-12-02T07:03:38.507Z",
+  "testMode": "offline_replay_actual_stored_document",
+  "sourceUrl": "https://blog.naver.com/gneoyoesmil/224497282039",
+  "bodySha256": "f37a3c0434c32945d67643a81d45d9b25031e968dc13364a56cb4f80f0b0fb79",
+  "catalogProducts": 13369,
+  "catalogCapturedAt": "2026-12-02T07:01:33.941Z",
+  "searchMetadataReconstructedFromActualDocument": true,
+  "first": {
+    "version": 1,
+    "runId": "5faa5932-ecd6-434e-9a5e-9ac3a6443a33",
+    "projectRef": "llawvidldrjjqwdbgfxh",
+    "startedAt": "2026-12-02T07:03:38.204Z",
+    "status": "completed",
+    "stage": "complete",
+    "catalogProducts": 13369,
+    "searchCalls": 2,
+    "discovered": 1,
+    "processedSkipped": 0,
+    "read": 1,
+    "failedReads": 0,
+    "analyzed": 1,
+    "heldSources": 0,
+    "priceCandidates": 2,
+    "productLinked": 2,
+    "queueAdded": 2,
+    "reads": [
+      {
+        "url": "https://blog.naver.com/gneoyoesmil/224497282039",
+        "status": "read"
+      }
+    ],
+    "failures": [],
+    "databaseWrites": false,
+    "modelCalls": 0,
+    "discoveryKind": "keyword_search_verified_embedded_map",
+    "finishedAt": "2026-12-02T07:03:38.402Z"
+  },
+  "second": {
+    "version": 1,
+    "runId": "025d73f9-1e09-43d5-ba5d-9298f4dd2a57",
+    "projectRef": "llawvidldrjjqwdbgfxh",
+    "startedAt": "2026-12-02T07:03:38.410Z",
+    "status": "completed",
+    "stage": "complete",
+    "catalogProducts": 13369,
+    "searchCalls": 2,
+    "discovered": 0,
+    "processedSkipped": 1,
+    "read": 0,
+    "failedReads": 0,
+    "analyzed": 0,
+    "heldSources": 0,
+    "priceCandidates": 0,
+    "productLinked": 0,
+    "queueAdded": 0,
+    "reads": [],
+    "failures": [],
+    "databaseWrites": false,
+    "modelCalls": 0,
+    "discoveryKind": "keyword_search_verified_embedded_map",
+    "finishedAt": "2026-12-02T07:03:38.499Z"
+  },
+  "cachedDocumentReads": 1,
+  "sourceHttpRequests": 0,
+  "databaseHttpRequests": 0,
+  "modelCalls": 0,
+  "databaseWrites": 0,
+  "registrationCandidates": 0,
+  "queue": [
+    {
+      "id": "7b60fa75d46a895f47ed1fed004eb7618cbfac877ff1b6594ad528f6adc70e01",
+      "status": "needs_review",
+      "shopId": "dcf7407a-b689-472f-aa0d-9c2a23ebfd58",
+      "amountsKrw": [
+        4000
+      ],
+      "productCandidates": [
+        {
+          "id": "d76479f0-f0ee-4466-a4ba-625062abe812",
+          "name": "닥터 모리키 토이미니 시리즈 메지루시 액세서리"
+        }
+      ],
+      "productMatchBasis": "taxonomy_series_line",
+      "unit": "unknown",
+      "reasons": [
+        "manual_review_required",
+        "currency_inferred_from_purchase_context",
+        "per_draw_unit_missing",
+        "observation_date_missing"
+      ]
+    },
+    {
+      "id": "bd1db35a409c238f5cd7c6a5e1e0533f64cbc163ccf748f14f0c7286286b2128",
+      "status": "needs_review",
+      "shopId": "dcf7407a-b689-472f-aa0d-9c2a23ebfd58",
+      "amountsKrw": [
+        6000
+      ],
+      "productCandidates": [
+        {
+          "id": "f90b1ad6-be06-4547-b7b4-cb1c8095039d",
+          "name": "은혼"
+        }
+      ],
+      "productMatchBasis": "taxonomy_series_line",
+      "unit": "unknown",
+      "reasons": [
+        "manual_review_required",
+        "currency_inferred_from_purchase_context",
+        "per_draw_unit_missing",
+        "observation_date_missing"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "display_information": {
+    "name": "가챠맵 문의 알림",
+    "description": "신규 운영 문의를 지정한 Slack 채널에 보고합니다."
+  },
+  "features": {
+    "bot_user": {
+      "display_name": "GachaMap Support",
+      "always_online": false
+    }
+  },
+  "oauth_config": {
+    "scopes": {
+      "bot": ["incoming-webhook"]
+    }
+  }
+}

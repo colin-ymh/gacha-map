@@ -44,3 +44,22 @@ Astra가 재현한 네 가지 문제를 수정하고 미조사 매장 전수 조
 - Astra 최종 재검토 Pass. 지적한 부분 DB 저장 후 배치 재개, Actions 간 고정 명단 artifact 복원, 저장 실패 미완료 처리, 호출 서명 회귀를 반영했다.
 - 운영 매장 원본 baseline: 1774행/fingerprint b78ecb7b20968e16145e2200b6b16026. 전수 조사 시작 전 미조사1440개는 기존 프로필 행이 없는 대상이다. 조사 완료와 연결 성공을 구분해 집계한다.
 - 커밋/PR/운영 코드 배포와 실제 전수 실행은 다음 단계다. 초기3시간 실행 한도에 닿으면 동일 checkpoint를 resume_run_id로 복원해 이어간다. 제한/인증/구조/저장 오류 시 즉시 중단하고 원인을 확인한다.
+
+## Operational handoff
+- App PR #80 merged at 94276526723e2068120b962b2f5f81485ede75bd; required Typecheck/Lint/Test passed. Vercel production dpl_FooBPXyFFrs8M97U1G5rZSu6UwuH READY.
+- Collector PR #22 merged at 56d0f527ad1d4a1c3aa00e9ab0b57442cb9a29c2.
+- Approved fixed-cohort full save run: 47284051439 (profiles job 144876334166). Inputs save=true, backfill_unvisited=true. Initial unvisited1440; baseline verified Naver160/Instagram71. This run remains active and is NOT yet a completed survey.
+- Initial progress: 58 new survey records (1382 unvisited), verified Naver167/Instagram71. Existing verified Naver164 checked mid-run: name/address mismatch0 under new SQL rules. Original shops baseline1774/fingerprint b78ecb7b20968e16145e2200b6b16026.
+- Resume with save=true/backfill_unvisited=true/resume_run_id=the last backfill run if runtime limit or interruption occurs. Download and inspect its artifact checkpoint/batch files; never create a new cohort to replace a partial one. Unknown shape/auth/block/quota/storage errors require investigation before retry.
+- Astra final re-review Pass. The last identical replay/retry edge was subsequently fixed and rollback SQL verified dev/prod. Historical SQL tests accept needs_review OR stale for replayed changed identity, and still assert no public profile plus retained original ID/pending proof.
+
+- Mid-run checkpoint observation: 510/1440 new survey records, 930 still unvisited; total verified Naver230/Instagram72. Run47284051439 remains active; not complete. New shop 소품플러스 (35a6ea54-a46b-4002-8198-86e9b2a8cc79) external-profiles API returned both Naver33431261 and Instagram sopumplus after deployed fixes.
+
+- Halfway observation: 728/1440 new survey records, 712 unvisited; total verified Naver257/Instagram72. Same full save run47284051439 remains active and has not finished. Continue monitoring rather than claiming completion.
+
+## Final completion verified 2026-12-07
+- Run47284051439 finished SUCCESS on2026-12-04 08:32:04UTC (17:32KST). Artifact15822706792 verified: fixed1440, uniqueattempted1440, completed1440, missing0, duplicates0, 42batches,1644HTTP calls. New verified Naver204/Instagram3. Outcomes verified204/no_unambiguous_place745/no_section491; only no_section diagnostic errors, no fatal failures.
+- Current active1745 (two additional registered shops since baseline), unvisited0, Naver373/Instagram74. All373 current verified collector Naver links agree with registered shop names/address under the new SQL rules (mismatch0). This is evidence-consistency validation, not an independent guarantee of real-world ownership.
+- Newly linked 토이마켓 API (ff8aefc2-2136-4535-a958-28611fcfee68) returns Naver2031203762 and Instagram toymarket01. Profile workflow remains active; old Instagram/blog content workflows remain removed. Latest scheduled shop collection/promote stages passed.
+- Separate product-master pipeline47714159067 failed: OpenAI429 no credits remaining during official-name review; health gate also failed. No billing/secret/production settings changed. This is independent of completed shop profile work and needs a separate follow-up after credits are restored.
+- Verification summary: /private/tmp/shop-profile-backfill-verification-20261207.json. No further backfill resume is required for the original1440 cohort. Native UI remains pending its Notion/Penpot gate.

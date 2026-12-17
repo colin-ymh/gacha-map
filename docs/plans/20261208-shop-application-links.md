@@ -72,9 +72,11 @@ GET·검색만으로 권한·매장을 변경하지 않는다. 오래된 조회�
 - `docs/api-contracts.md` (기존 작업을 보존하고 OAuth 콜백 설명만 보완)
 - `docs/plans/20261208-shop-application-links.md`
 
-## Production Release — 2026-12-09
-- 사용자의 명시적 배포 요청으로 범위를 운영 배포까지 확장했다.
-- 운영 Vercel 프로젝트 `gachamap / gacha-map`, 운영·원격 main 기준 `94276526723e2068120b962b2f5f81485ede75bd`를 확인했다.
-- 별도 브랜치 `codex/shop-application-links-20261209`에 이번 변경 15개 파일만 옮겼다. 원래 develop 작업 폴더의 다른 수정·신규 파일은 제외했다. API 문서는 이번 OAuth 설명 한 줄만 포함한다.
-- 고정된 잠금 파일로 의존성 설치 후 운영 기준 검증: 타입 검사 통과, 테스트 66파일/448개 통과, lint 오류 0/기존 경고 7개. 앞선 691개 검증은 다른 진행 중 작업이 포함된 원래 작업 폴더의 결과다.
-- DB 마이그레이션·환경변수·배포 설정·앱 빌드는 포함하지 않는다. PR 필수 검사 후 main 병합과 Vercel 운영 자동 배포를 사용한다.
+## 운영 배포 완료 — 2026-12-09
+- PR: https://github.com/colin-ymh/gacha-map/pull/81 — CI Typecheck/Lint/Test 및 Vercel 프리뷰 성공 후 병합.
+- 수정 커밋 `4f331ac572e3c055cce92073f793fe589a2d21be`, 운영 main 병합 커밋 `233a65f3336936cd8a5924c649ab6eb0aef22c4f`.
+- 운영 배포 `dpl_E9xD5Y2oL2Cawcies4b6AJ81uujs`, `https://gacha-lrweg9xdf-gachamap.vercel.app`, production READY. `https://the-gacha-map.vercel.app` 연결 확인.
+- 운영 390×844 브라우저: 공용/매장별 URL HTTP 200, 각각 신규 매장 등록 신청/매장 관리 권한 신청 제목, 로그인 진입, 가로 넘침 없음 확인.
+- 카카오 로그인 버튼이 원래 운영 신청 경로와 shopId를 returnUrl에 전달하는지 브라우저 핸드오프에서 확인했다. 외부 OAuth 완료는 수행하지 않았다.
+- 운영 배포의 잘못된 링크 오류 문구와 검색 입력을 격리된 브라우저 인증 응답으로 확인했다. 실제 사용자 생성·신청 제출·DB 쓰기 없이 종료하고 테스트 쿠키를 제거했다.
+- 운영 환경변수, DB/마이그레이션, 승인 기준·자동화는 변경하지 않았다. 원래 develop 폴더의 관련 없는 작업은 보존했다.

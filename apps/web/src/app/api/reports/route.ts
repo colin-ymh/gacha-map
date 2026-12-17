@@ -241,7 +241,7 @@ export async function POST(request: NextRequest) {
       proposed_lat: typeof proposed_lat === "number" ? proposed_lat : null,
       proposed_lng: typeof proposed_lng === "number" ? proposed_lng : null,
     })
-    .select("id")
+    .select("id, created_at")
     .single();
 
   if (error) {
@@ -263,14 +263,21 @@ export async function POST(request: NextRequest) {
     }
   }
 
-  after(() =>
-    notifyNewReport({
-      id: data.id,
-      report_type: report_type as ReportType,
-      content: trimmedContent,
-      proposed_shop_name: trimmedProposedShopName,
-    }),
+  const supportIntakeStart = Date.parse(
+    process.env.SUPPORT_INTAKE_REPORTS_FROM ?? "",
   );
+  const createdAt = Date.parse(data.created_at);
+  const handledBySupportIntake = createdAt >= supportIntakeStart;
+  if (!handledBySupportIntake) {
+    after(() =>
+      notifyNewReport({
+        id: data.id,
+        report_type: report_type as ReportType,
+        content: trimmedContent,
+        proposed_shop_name: trimmedProposedShopName,
+      }),
+    );
+  }
 
   return NextResponse.json({ id: data.id, gachaBonusGranted }, { status: 201 });
 }

@@ -140,14 +140,21 @@
 - Final Collector suite: 41 files/414 tests; changed profile modules pass strict TypeScript including noUncheckedIndexedAccess, promotion passes supported strict options. Baseline group-candidates.ts still has nine existing errors with the extra noUncheckedIndexedAccess flag. Web suite 65 files/431 tests, web/mobile types and web lint passed (seven existing warnings).
 - API and Collector publishing plus wider backfill are next. Native UI remains blocked on the Penpot design gate; do not claim app-screen completion from stored links/API alone.
 
-## Operational verification progress
-- Collector PR #18 merged as d09279ab9f3bb019be8520d795f492405306178c. Enabled the approved SHOP_PROFILE_SYNC_ENABLED repository variable and dispatched a live-save workflow for hosted-runner verification.
-- Additional bounded backfill completed: 100 shops attempted, 92 Naver links and 44 Instagram links, 192 HTTP requests. Across the first 120 shops, the registry contains 111 verified Naver links and 63 verified Instagram links. Missing/ambiguous provider evidence remains unlinked with retry deadlines.
-- Shop master data remained unchanged: 1774 total rows and fingerprint b78ecb7b20968e16145e2200b6b16026 before and after the production backfill.
-- App preview build passed. PR #77 requires the three GitHub CI jobs before merging; do not bypass required checks. Production API deployment verification is pending that gate.
+## Operational outcome (2026-12-04)
+- App PR #77 merged as 70595860; required Typecheck/Lint/Test passed. Production deployment is READY and the public external-profiles endpoint returns verified Naver/Instagram URLs and official Instagram metadata. Invalid shop UUID returns HTTP 400.
+- Collector PR #18 merged as d09279a. Approved SHOP_PROFILE_SYNC_ENABLED=true is active in GitHub; the existing six-hour schedule and shop-promotion stages reconcile source profiles. Schedule run 47242993988 succeeded. New registration queues both providers atomically; SQL regressions cover this without inserting test shops in production.
+- Actual hosted-runner validation exposed a missing-section streak reset bug. PR #19 (603a3df, merged as b11f08c) resets the streak on any readable place result, distinguishes deferred source discovery from failures, and keeps authentication/storage failures visible. All 41 test files / 415 tests and strict module TypeScript pass. A live-save verification run is 47251090383.
+- Coverage snapshot during that run: 1743 active shops, 184 attempted shops, 136 verified Naver profiles, 63 verified Instagram profiles, 32 Instagram rows with official metadata. Remaining historical shops are still a backlog; no claim of complete linkage or app-screen display.
+- Existing shops table remained unchanged through the initial backfill (1774 rows, fingerprint b78ecb7b20968e16145e2200b6b16026). Manual/owner decisions and evidence remain protected. Native UI remains pending Notion/Penpot design review.
 
-## Address-alias rollout verification
-- Actual public evidence for 지구오락실 부산진구 동천로85번길 36 confirmed Place 2146271534, but the shop stored 부산 while Naver returned 부산광역시. Strict full-string comparison rejected this equivalent address.
-- Normalize only explicit province aliases in both Collector and the existing server upsert function. District, road, building, floor/unit and <=100m checks remain required. No new table/function or privilege is added.
-- Migration 20261204040401_shop_profile_address_aliases applied and rollback SQL regressions passed dev first, then production. Alias acceptance and different-unit rejection are covered. Collector full suite: 41 files/416 tests; changed modules strict TypeScript pass.
-- App PR #77 is deployed; real public profile and Instagram metadata responses and HTTP 400 for invalid IDs were verified. Collector PRs #18/#19 are merged; hosted profile job 144766695340 passed. SHOP_PROFILE_SYNC_ENABLED=true remains enabled. Native UI/Penpot and the remaining historical backfill are not complete.
+## Final handoff: province alias repair
+- Server-only upsert migration 20261204040401_shop_profile_address_aliases is applied in dev/prod with rollback regression tests passing. Same five functions/table; only explicit province aliases are normalized. Floors, unit numbers, branch identity and coordinates remain mandatory.
+- Collector PR #20 merged as 04e73efb; 41 files/416 tests and strict module TypeScript passed. App migration-history PR #79 passed all three required CI checks and merged.
+- Actual held shop 1142a8d2-f1ec-45b3-9e1a-3473f0fd77b1 was rescheduled individually, collected and saved using fresh public evidence (Place 2146271534). Public production API returns its verified profile. Instagram was not invented when no provider link existed.
+- Hosted live-save run 47251090383 passed both profile/content jobs. Latest alias-enabled live-save run is 47263955284. Existing six-hour automation and promotion queues remain enabled; the historical shop backlog and native UI design work are not complete.
+
+## Final operational checks
+- Alias-enabled live-save run 47263955284 completed successfully: both profiles and content jobs passed. Profile phase saved 23 Naver links and eight Instagram links across 49 shops, then deferred remaining work after three consecutive missing public place sections (progress retained; no forced retry).
+- Current verified profile counts: Naver 160, Instagram 71. Previously alias-held 70 unlinked collector rows were queued once for revalidation; manual/rejected records were untouched. This is partial historical coverage, not all 1743 active shops.
+- Production deployment dpl_HD9dGZbjbbq2xSNPZQjpBVU7JtjA is READY on main d6cf93ef; the repaired real shop profile endpoint returned HTTP 200 after deployment. Shop master fingerprint remains b78ecb7b20968e16145e2200b6b16026 across 1774 rows.
+- All task code is committed/pushed/merged. This original-workspace plan retains the latest operational handoff; unrelated original-workspace changes are preserved. Native UI remains pending the Notion/Penpot gate.

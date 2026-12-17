@@ -1,37 +1,39 @@
 # Workflow
 
-## Main Session as Coordinator
+## Delegated work
 
-The main session acts as the coordinator for multi-step work.
+The main session defines the completion criteria and owns final verification. For work that benefits from delegation, use the role descriptions in [Agent Rules](agent-rules.md) and the handoff rules below.
 
-For large tasks, the main session should:
-1. read relevant docs and project rules,
-2. summarize the request,
-3. define goal, scope, and completion criteria,
-4. break the work into smaller tasks,
-5. assign each task to the most suitable agent,
-6. identify dependencies and parallel work,
-7. collect outputs from all agents,
-8. review whether each output is ready for the next step,
-9. request revision when needed,
-10. post each agent's Slack summary to #general,
-11. return the consolidated result to the user.
+## Codex Subagent Rule
+- Claude Code agent definitions were ported to `.codex/agents/`. Also read `docs/codex/agent-additions.md` for constraints omitted from those condensed roles.
+- Codex subagents do not automatically inherit those files. When delegating, the main session should read the relevant `.codex/agents/<agent>.md` file and include its role, scope, constraints, and completion report format in the subagent prompt.
+- Delegate only bounded work with clear ownership. Keep MCP-dependent, secret-dependent, schema-risky, or coordination-heavy work in the main session.
 
-## Slack Reporting Rule
+## Orchestration Rule
+- The main session acts as the coordinator for multi-step work.
+- For large tasks, the main session should:
+  - break the work into smaller tasks,
+  - decide which agent should handle each task,
+  - identify dependencies and parallel work,
+  - collect results,
+  - review whether each result is ready for the next step.
 
-- After each agent completes their work, the main session must post their Slack summary to the **#general** channel.
-- Each summary is formatted as `[이름] <one-line summary>` as defined in each agent's Completion Report.
-- The main session uses the Slack MCP tool to post. Agents do not post directly.
-- Post immediately after the agent's output is accepted — do not batch or delay.
+## Subagent Reporting Rule
+- Every delegated implementation agent must finish with:
 
-## Agent Selection Guide
+```text
+- Changed files: <file list>
+- Reason: <reason>
+- Risks: <risks or confirmation needed>
+- Suggested commit message: <commit message>
+- Slack summary: [<agent name>] <one-line summary>
+```
 
-- `product-agent`: feature definition, scope, priorities, user flow, MVP boundaries
-- `uiux-agent`: layout, information hierarchy, usability, UI draft
-- `frontend-agent`: frontend implementation, component structure, state flow
-- `backend-agent`: Supabase, API routes, DB flow, data contracts
-- `map-agent`: map SDK, markers, map/list synchronization
-- `qa-agent`: validation, regressions, rule violations, missing states
+- Every delegated planning or review agent must include a final `Slack summary:` line.
+- If the report does not include `Slack summary:`, ask the subagent to report again.
+- When the task authorizes Slack delivery, the main session posts the accepted summaries.
+- Intermediate summaries using `[agent-name]` are intended for `#dev-log`.
+- Final consolidated summaries are intended for `#general`.
 
 ## Product to UI Flow
 

@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "date": "2026-12-02",
+  "projectRef": "epcsyfirxeqzjfnltcai",
+  "policy": "explicit-text-v1",
+  "actualSources": {
+    "storedDocuments": 36,
+    "activeCatalogProducts": 10100,
+    "catalogReadRequests": 42,
+    "newEligiblePrices": 0,
+    "heldReasons": 64,
+    "repeatedBodyRequests": 0,
+    "imageRequests": 0,
+    "modelCalls": 0,
+    "persistentPriceInserts": 0
+  },
+  "devTransactionValidation": {
+    "fixtureType": "synthetic_rollback_only",
+    "fixtureRegistrationId": "247c1fcb-5b4c-513f-a48a-fea0b615fc4b",
+    "insertAssertionPassed": true,
+    "replaySkippedAssertionPassed": true,
+    "duplicateAssertionPassed": true,
+    "existing4000KrwPriceUntouchedAssertionPassed": true,
+    "proposedRpcBodyVerifiedAsDoBlock": true,
+    "rolledBack": true,
+    "remainingFixtureRows": 0,
+    "installedFunctionServiceRoleVerified": true,
+    "anonymousAndAuthenticatedDenied": true,
+    "batchLimitVerified": true
+  },
+  "deployment": {
+    "rpcInstalled": true,
+    "installedFunctionCount": 1,
+    "actualRpcHttpWriteVerified": true,
+    "schemaChanged": true,
+    "productionTouched": false,
+    "scheduledExecutionEnabled": false,
+    "pending": null,
+    "migrationVersion": "20261202064801",
+    "userApproval": "ㄱㄱ",
+    "cliInserted": 0,
+    "cliSkipped": 0,
+    "cliAuditFile": "auto-price-e4b49ff0-9390-4ebf-9e12-6135b9428b9a.json",
+    "newSecurityFindings": 0
+  }
+}

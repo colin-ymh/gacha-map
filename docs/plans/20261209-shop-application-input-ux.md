@@ -36,3 +36,9 @@ Notion 사업자 샵 등록 기획 `36c203d520db8164945eeb078feb1382`와 Penpot 
 - 390px Chromium + 격리 인증/700ms 지연 응답에서 로딩 안내 약 20ms, 요청 시작 약 170ms 확인(서버 실제 지연 측정 아님). 모든 텍스트 입력·textarea 17px, PC 입력 14px 유지. 복구 검색에도 로딩·17px 적용. viewport 확대 제한 없음, 가로 넘침 없음.
 - iOS Safari 실기기 키보드 자동 확대는 미검증. DB 쓰기와 신청 제출 없이 확인.
 - Penpot 기존 웹 폼 입력 크기와 검색 중 상태·구현 캡처 동기화.
+
+## Production Release
+- PR https://github.com/colin-ymh/gacha-map/pull/82 — CI Typecheck/Lint/Test와 Vercel 프리뷰 성공 후 병합.
+- 변경 커밋 `c440e403948df7f5228c6e9b5d79918fa369721d`, 운영 main `c33b9453d79015050a50b8c9866aba56d02721a6`.
+- Vercel `dpl_9xxA48VPPZmYta6r9AMyypE3QHR8` production READY, 정식 도메인 연결 확인.
+- 운영 390px 브라우저에서 격리 인증·후보 응답으로 17px 입력/textarea 및 검색 중 표시를 확인했다. viewport `width=device-width, initial-scale=1` 유지. 운영 신청·사용자 생성 없이 종료하고 테스트 쿠키 제거.

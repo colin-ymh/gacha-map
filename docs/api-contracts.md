@@ -999,3 +999,21 @@ interface AdminReportItem {
   error: string;
 } // HTTP 400 | HTTP 401 | HTTP 403 | HTTP 404 | HTTP 409 | HTTP 500
 ```
+
+### `GET /api/internal/support-intake`
+
+운영 접수 작업이 앱 제보와 사업자 등록 신청의 메타데이터를 읽는 서버 전용 API다. `Authorization: Bearer <SUPPORT_INTAKE_SECRET>`이 필요하다.
+
+| 파라미터 | 설명 |
+| --- | --- |
+| `source` | `report` 또는 `application` |
+| `since` | 시간대가 포함된 ISO 8601 시각 |
+| `afterId` | 선택. 직전 페이지의 마지막 접수 UUID |
+
+한 번에 최대 50건을 `(createdAt, id)` 오름차순으로 반환한다. 첫 호출에는 `since` 시각을 포함한다. 이후 마지막 행의 `createdAt`과 `id`를 그대로 `since`와 `afterId`로 전달한다.
+
+```ts
+{ events: Array<{ id: string; createdAt: string; kind: string }> }
+```
+
+인증 실패는 `401`, 잘못된 입력은 `400`, 저장소 조회 실패는 `503`을 반환한다. 응답은 캐시하지 않는다.

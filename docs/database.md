@@ -225,6 +225,26 @@ hidden / archived (관리자에 의해 숨김 또는 보관)
 
 ## RLS 정책
 
+### 프로필 역할 보호 — 개발·운영 적용 완료 (2026-11-20)
+
+[`20261120025508_protect_profile_roles.sql`](../supabase/migrations/20261120025508_protect_profile_roles.sql)의 `protect_profile_role_trigger`는 공개 클라이언트(`anon`, `authenticated`)가 자신의 프로필을 수정할 수 있어도 `role`을 바꾸지 못하게 한다. INSERT는 기본 `user` 역할만 허용하고, UPDATE는 역할 값 변경을 거부한다. UPSERT의 두 경로도 검사한다. 같은 역할을 포함한 정상 프로필 편집·가입과 서버의 `service_role` 승인 흐름은 유지한다.
+
+트리거 함수는 `SECURITY INVOKER`, 빈 `search_path`, 공개 EXECUTE 제거 상태다. 공개 역할의 테이블 TRUNCATE·REFERENCES·TRIGGER 권한도 제거했다. RLS와 기존 SELECT·INSERT·UPDATE 계약은 유지한다. 역할 관리 작업은 서버 경로로 수행한다. 개발·운영 회귀 및 기존 자동 승인 회귀가 통과했으며 고객 역할 변경 없이 합성 테스트를 롤백했다. [점검·적용 기록](./plans/20261120-withdrawal-and-profile-security-audit.md).
+
+
+### 운영 문의 자동 처리 — 개발·운영 적용 완료 (2026-11-20)
+
+`20261119044847_support_auto_resolution.sql`, `20261119045153_support_case_review_history.sql`, `20261119053546_support_case_stale_delivery_guards.sql`은 기존 테이블의 데이터를 수정하지 않고 서버 전용 처리 기록을 추가한다. 선행 의존성은 3인자 `approve_shop_owner_application(uuid,text,boolean)` 승인 RPC다.
+
+- `support_cases`: 접수 경로(`report`, `application`, `form`, `email`)·원본 ID의 고유 키, 원본/대상 SHA-256, DB에서 조회한 요청자와 대상 관계, 판단 버전과 상태, 수정 값, 검증 결과, 명령 ID 및 revision별 누적 판단 이력을 저장한다. 원문 이메일·증빙·인증키를 복제하지 않는다. 연결된 원본·요청자·가게가 삭제되면 기록과 발송 이력이 함께 삭제된다. 외부 폼·이메일에는 검증되지 않은 사용자 관계를 연결하지 않는다.
+- `support_case_deliveries`: `(case_id, revision, channel)` 고유 키로 결과 알림 대기를 기록한다. `pending → sending → sent`이며 결과 불명 또는 발송 중 만료는 `review`로 둔다. 수신 주소나 본문은 저장하지 않는다.
+- 두 테이블은 RLS 활성화 및 공개 역할 권한 제거 상태다. 서비스 역할만 접근하며 공개 조회 정책은 의도적으로 두지 않는다. RPC도 `SECURITY INVOKER`, 고정된 빈 `search_path`, 서비스 역할 전용 실행 권한을 사용한다.
+- `register_support_case(source, source_id)`는 중복 접수를 재사용하고 DB에서 원본과 대상을 읽는다. `resolve_support_case`는 예상 revision·명령 UUID로 잠금을 획득하고 가게 수정/신청 심사·판단 기록·결과 알림 대기를 같은 트랜잭션으로 저장한다. 서비스 역할로 확인 결과를 제출할 서버가 필요하며, 사용자 본문을 검증 증거로 전달해서는 안 된다.
+- `refresh_support_case`는 미완료 접수의 변경된 원본/대상을 다시 읽고 이전 증거를 지운다. 이미 끝난 접수는 재개하지 않는다. 원본이 수동 완료되면 추가 보완·재시도 판단도 거부한다. `claim_support_case_delivery`와 `finish_support_case_delivery`는 발송 소유권과 외부 발송 ID를 검사한다. 최신 판단으로 대체된 대기 알림은 claim하지 않는다. 이 RPC들은 외부 메시지를 직접 발송하지 않는다.
+- 현재 수정 허용 범위는 기존 소유자가 작성한 `fix_info` 제보의 이름·설명·전화·영업시간이다. 사업자 승인은 최신 국세청 진위·영업 상태, 독립적인 권한 확인, 증빙 및 동의가 필요하고 기존 승인 RPC를 `force=false`로 호출한다. `support-process` 서버와 Apps Script의 5분 예약 작업이 연결됐다. 첫 사업자 신청은 관리 권한 확인까지 보완 상태로 유지한다.
+
+추가 마이그레이션 `20261119100529_support_automation_dispatch.sql`, `20261119101149_support_delivery_retry.sql`, `20261119101824_support_app_dispatch_search_path.sql`은 처리 후보 조회, 앱 알림 원자적 전달, 지연 재시도 및 개업일자 보완을 제공한다. 앱 알림 래퍼만 기존 큐 함수 호환을 위해 `search_path=public,pg_temp`를 사용한다. 두 SQL 회귀 검증은 개발·운영에서 통과했고 테스트 변경은 롤백했다. 운영 이력 번호와 적용 범위는 [처리 계획](./plans/20261119-support-auto-resolution.md)을 따른다.
+
 | 테이블                  | 대상      | 정책                                                        |
 | ----------------------- | --------- | ----------------------------------------------------------- |
 | `shops`                 | 전체      | `status = 'active'`인 샵만 SELECT 가능                      |

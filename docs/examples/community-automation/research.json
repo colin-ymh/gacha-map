@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "shops": [
+    {
+      "id": "10000000-0000-4000-a000-000000000001",
+      "name": "가상 테스트 매장",
+      "address": "실제 매장이 아닌 형식 설명용 주소"
+    }
+  ],
+  "products": [
+    {
+      "id": "20000000-0000-4000-a000-000000000001",
+      "name": "가상 테스트 상품"
+    }
+  ],
+  "sources": [
+    {
+      "id": "example-unreviewed-source",
+      "url": "https://blog.naver.com/example/123456789",
+      "platform": "naver_blog",
+      "authorKey": "example",
+      "publishedAt": "2026-11-18T08:00:00+09:00",
+      "collectedAt": "2026-11-19T08:00:00+09:00",
+      "shopId": "10000000-0000-4000-a000-000000000001",
+      "productIds": ["20000000-0000-4000-a000-000000000001"],
+      "reviewed": false,
+      "shopMatchConfirmed": false,
+      "sponsored": false,
+      "prices": []
+    }
+  ]
+}
