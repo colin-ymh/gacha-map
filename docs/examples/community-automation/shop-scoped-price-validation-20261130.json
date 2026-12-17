@@ -1,0 +1,198 @@
+{
+  "version": 1,
+  "verifiedAt": "2026-11-30T00:06:50.698Z",
+  "scope": "Offline reanalysis of real previously failed blog with full current active catalog. No source/image/model requests during this improvement validation.",
+  "source": {
+    "url": "https://blog.naver.com/gneoyoesmil/224497282039",
+    "title": "01. 홍대 오타쿠 투어 피규어 굿즈샵 가챠샵 추천 가격비교",
+    "publishedAt": "2026-11-29T11:50:02.037Z",
+    "bodySha256": "f37a3c0434c32945d67643a81d45d9b25031e968dc13364a56cb4f80f0b0fb79",
+    "targetPlace": {
+      "placeId": "2076113979",
+      "name": "쿄우마가챠샵 LC타워점",
+      "address": "서울특별시 마포구 양화로 186"
+    }
+  },
+  "catalog": {
+    "total": 13369,
+    "capturedAt": "2026-11-29T23:57:22.888Z",
+    "coverage": {
+      "validJanProducts": 1665,
+      "unsupportedJanProducts": 1161
+    },
+    "exportCompleteness": "13369 IDs in ordered pages; count and max updated_at unchanged before/after export; duplicate IDs rejected"
+  },
+  "before": {
+    "priceContexts": 1,
+    "wrongShopAmount": 7500,
+    "productLinkedCandidates": 0
+  },
+  "after": {
+    "analysisVersion": "shop_scoped_v1",
+    "purchaseAmountCandidates": 2,
+    "uniqueNonSeriesProductCandidates": 1,
+    "ambiguousSeriesProductCandidates": 1,
+    "wrongShopAmountExcluded": true,
+    "sameSectionNearestPhotoReferences": 1,
+    "photoProductConfirmed": false,
+    "registrationCandidates": 0
+  },
+  "candidates": [
+    {
+      "status": "needs_review",
+      "shopId": "dcf7407a-b689-472f-aa0d-9c2a23ebfd58",
+      "placeId": "2076113979",
+      "section": {
+        "start": 212,
+        "end": 397,
+        "name": "쿄우마가챠샵 LC타워점"
+      },
+      "amountsKrw": [
+        4000
+      ],
+      "amountBasis": "parenthesized_purchase",
+      "priceQuote": "Dr.moricky 닥터 모리키 메지루시 (4,000)",
+      "context": "애니 가챠는 맨날 비슷한 것만 있다.\n\n구매)\n\nDr.moricky 닥터 모리키 메지루시 (4,000)\n\n은혼 네무라세타이(6,000)",
+      "productLabel": "Dr.moricky 닥터 모리키 메지루시",
+      "productMatchBasis": "name_tokens",
+      "productMatchCount": 1,
+      "productCandidates": [
+        {
+          "id": "d76479f0-f0ee-4466-a4ba-625062abe812",
+          "name": "닥터 모리키 토이미니 시리즈 메지루시 액세서리"
+        }
+      ],
+      "imageEvidence": [
+        {
+          "imageIndex": 2,
+          "distance": 63,
+          "relation": "same_shop_section",
+          "productConfirmed": false
+        }
+      ],
+      "unit": "unknown",
+      "reasons": [
+        "manual_review_required",
+        "product_name_review_required",
+        "currency_inferred_from_purchase_context",
+        "per_draw_unit_missing",
+        "observation_date_missing"
+      ]
+    },
+    {
+      "status": "needs_review",
+      "shopId": "dcf7407a-b689-472f-aa0d-9c2a23ebfd58",
+      "placeId": "2076113979",
+      "section": {
+        "start": 212,
+        "end": 397,
+        "name": "쿄우마가챠샵 LC타워점"
+      },
+      "amountsKrw": [
+        6000
+      ],
+      "amountBasis": "parenthesized_purchase",
+      "priceQuote": "은혼 네무라세타이(6,000)",
+      "context": "구매)\n\nDr.moricky 닥터 모리키 메지루시 (4,000)\n\n은혼 네무라세타이(6,000)",
+      "productLabel": "은혼 네무라세타이",
+      "productMatchBasis": "series_only",
+      "productMatchCount": 10,
+      "productCandidates": [
+        {
+          "id": "206e2247-5fab-4d5b-8b6c-44bf4e7a0e5e",
+          "name": "플랫 가샤폰 은혼 마치보케 스티커 컬렉션～붙여줄 때까지 대기하고 있었어요～"
+        },
+        {
+          "id": "4bbc425f-f6fa-4551-baf1-f655c5f9624a",
+          "name": "화난 은혼아아아!!"
+        },
+        {
+          "id": "78b2bd1f-778b-45c4-bbe6-a8a7565f663b",
+          "name": "은혼 모구모구대"
+        },
+        {
+          "id": "7f5b49af-c584-4297-b77d-4f87fe7c282f",
+          "name": "은혼 메지루시 액세서리 3 ~몸에 지닌 물건으로 취향을 대충 알 수 있다~"
+        },
+        {
+          "id": "8bd2498c-0b73-4a51-ad05-c2ea9e71a256",
+          "name": "신극장판 은혼 -기유 원대불꽃- 마치보케 ～기유에서도 대기 중이었습니다～"
+        },
+        {
+          "id": "d64cceb5-4d62-4227-9aa2-bfc8990fae07",
+          "name": "은혼 집어넣고 연결하는 마스코트 2"
+        },
+        {
+          "id": "db5c0a0d-a08c-4b6c-993a-57a5a20aaa99",
+          "name": "은혼 마치보케 ～장군도 대기하고 있나～"
+        },
+        {
+          "id": "e6938763-3ab0-40b2-9dd3-904a621eed4a",
+          "name": "은혼 먹어치우기 대원 2"
+        },
+        {
+          "id": "f740f16b-736d-436a-b382-e41b1aa636fa",
+          "name": "룩업 미니어처 컬렉션 은혼"
+        },
+        {
+          "id": "f90b1ad6-be06-4547-b7b4-cb1c8095039d",
+          "name": "은혼"
+        }
+      ],
+      "imageEvidence": [],
+      "unit": "unknown",
+      "reasons": [
+        "manual_review_required",
+        "product_missing_or_ambiguous",
+        "product_name_review_required",
+        "currency_inferred_from_purchase_context",
+        "per_draw_unit_missing",
+        "observation_date_missing"
+      ]
+    }
+  ],
+  "excluded": [
+    {
+      "quote": "나히아 네무라세타이(6,000)",
+      "reason": "other_shop_section"
+    },
+    {
+      "quote": "동물의 숲 메지루시(5,000)",
+      "reason": "other_shop_section"
+    },
+    {
+      "quote": "몬치치 어깨쿵(5,000)",
+      "reason": "other_shop_section"
+    },
+    {
+      "quote": "나츠메우인장 꽈당 시리즈 (5,000)",
+      "reason": "other_shop_section"
+    },
+    {
+      "quote": "가격은 7,500원으로 넘 비싸서 안 샀지만 여기서 처음 본 듯!",
+      "reason": "other_shop_section"
+    },
+    {
+      "quote": "나히아 네무라세타이 (7,200)",
+      "reason": "other_shop_section"
+    },
+    {
+      "quote": "나츠메우인장 꽈당 시리즈 (6,200)",
+      "reason": "other_shop_section"
+    },
+    {
+      "quote": "나히아 컵케이크 (16,500)",
+      "reason": "other_shop_section"
+    }
+  ],
+  "sourceRequests": 0,
+  "imageRequests": 0,
+  "modelCalls": 0,
+  "databaseWrites": 0,
+  "remaining": [
+    "Gintama has 10 series candidates; no exact Korean product-name evidence in the master.",
+    "Purchase amounts have inferred currency, unknown per-draw unit and no exact observation date.",
+    "Photo proximity is not image/OCR/JAN product verification.",
+    "Place review-list automatic acquisition remains unverified."
+  ]
+}

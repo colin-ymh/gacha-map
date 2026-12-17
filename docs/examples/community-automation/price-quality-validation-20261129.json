@@ -1,0 +1,88 @@
+{
+  "version": 1,
+  "verifiedAt": "2026-11-29T01:41:04.747Z",
+  "scope": "기존 검색 후보에 대한 오프라인 필터 비교와 저장된 성공 사진 2장의 실제 모델 판독. 새로운 가격 등록/새 글 성공률 검증이 아님.",
+  "selection": {
+    "inputUniqueDocuments": 53,
+    "excludedUniqueDocuments": 21,
+    "excludedReasons": [
+      "price_search_date_out_of_range",
+      "other_region_in_title"
+    ],
+    "reconstructedSearchMetadata": true,
+    "reconstructedQueueDocuments": 8,
+    "comparisonNote": "원래 검색 스니펫을 저장하지 않아 관련도 순위의 일대일 비교는 불가. 기존 큐의 URL/제목/날짜/대상만으로 재구성한 오프라인 회귀이며 새 글 수집 성공률을 뜻하지 않음."
+  },
+  "vision": {
+    "model": "gpt-5.4-nano",
+    "modelCalls": 2,
+    "sourceBodyRequests": 0,
+    "imageNetworkRequests": 0,
+    "expectedPrices": [
+      4000,
+      5000
+    ],
+    "extractedPrices": [
+      4000,
+      5000
+    ],
+    "correctPriceImages": 2,
+    "productMatchedImages": 0,
+    "status": "needs_review",
+    "usage": {
+      "input": 2776,
+      "output": 219
+    },
+    "estimatedUsd": 0.00082895,
+    "priceSource": "https://developers.openai.com/api/docs/models/gpt-5.4-nano",
+    "results": [
+      {
+        "imageSha256": "3980b65201929ea549c142d45c9d00f6d16636a6ac9749755bf7cba60835f423",
+        "candidates": [
+          {
+            "productName": "SUGARTRUNNIES(수신곡?) 몽신복신 마킹 액세서리 세트(산리오)",
+            "jan": null,
+            "priceKrw": 4000,
+            "currency": "KRW",
+            "unit": "per_draw",
+            "sameMachine": false,
+            "evidenceText": "오른쪽 상단 전광표시 ‘전 8종 / 각각 4,000원’ 표기와 기계 전면 가격표시 ‘4,000’ 확인.",
+            "janChecksumValid": false,
+            "status": "needs_review",
+            "productCandidates": [],
+            "reasons": [
+              "manual_review_required",
+              "shop_and_observation_date_require_body_evidence",
+              "product_missing_or_ambiguous",
+              "different_or_unclear_machine"
+            ]
+          }
+        ]
+      },
+      {
+        "imageSha256": "6109547c1cdfec73188c501bf72c8e3cbe79a3c22f6a2e871602d52808f9200d",
+        "candidates": [
+          {
+            "productName": null,
+            "jan": null,
+            "priceKrw": 5000,
+            "currency": "KRW",
+            "unit": "per_draw",
+            "sameMachine": true,
+            "evidenceText": "기계 하단 좌측 가격 표시가 5000(원화)이고, ‘멎전 스타트 버튼’을 누르는 가챠 기계 1회 가격으로 보임",
+            "janChecksumValid": false,
+            "status": "needs_review",
+            "productCandidates": [],
+            "reasons": [
+              "manual_review_required",
+              "shop_and_observation_date_require_body_evidence",
+              "product_missing_or_ambiguous"
+            ]
+          }
+        ]
+      }
+    ],
+    "replayModelCalls": 0
+  },
+  "databaseWrites": false
+}

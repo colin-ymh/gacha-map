@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "documents": [
+    {
+      "url": "https://blog.naver.com/example/123456789",
+      "html": "<!doctype html><html><head><meta property=\"og:title\" content=\"실제 후기가 아닌 가상 형식 예시\"><meta property=\"article:published_time\" content=\"2026-11-19T12:00:00+09:00\"></head><body><div class=\"se-main-container\"><p>실제 매장과 무관한 테스트 자료입니다. 가상 캡슐가게 홍대점은 서울특별시 마포구 양화로 188에 있다고 가정합니다. 2026년 11월 18일 방문 기록이라는 형식을 예시로 사용합니다. 가상 고양이 피규어 3탄은 5,000원이라는 가상의 금액을 사용합니다. 상품별 가격표가 있다는 설명도 모두 테스트용 문장입니다.</p></div></body></html>"
+    }
+  ]
+}

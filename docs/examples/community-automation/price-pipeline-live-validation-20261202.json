@@ -1,0 +1,128 @@
+{
+  "version": 1,
+  "verifiedAt": "2026-12-02T07:06:08.941Z",
+  "scope": "Actual production database GET-only catalog refresh, official Naver search and previously unprocessed body collection. No operational database write or model call.",
+  "projectRef": "llawvidldrjjqwdbgfxh",
+  "catalog": {
+    "total": 13369,
+    "capturedAt": "2026-12-02T07:03:38.981Z",
+    "taxonomy": {
+      "capturedAt": "2026-12-02T07:03:38.981Z",
+      "seriesLinkedProducts": 7356,
+      "lineLinkedProducts": 1123
+    }
+  },
+  "historyMigratedPosts": 39,
+  "initialRun": {
+    "version": 1,
+    "runId": "02bea442-ee5e-4b77-aaf7-956d7171f7e8",
+    "projectRef": "llawvidldrjjqwdbgfxh",
+    "startedAt": "2026-12-02T06:59:48.089Z",
+    "status": "failed",
+    "stage": "discover",
+    "catalogProducts": 13369,
+    "searchCalls": 19,
+    "discovered": 0,
+    "processedSkipped": 0,
+    "read": 0,
+    "failedReads": 0,
+    "analyzed": 0,
+    "heldSources": 0,
+    "priceCandidates": 0,
+    "productLinked": 0,
+    "queueAdded": 0,
+    "reads": [],
+    "failures": [
+      {
+        "stage": "discover",
+        "reason": "pipeline_stage_failed"
+      }
+    ],
+    "databaseWrites": false,
+    "modelCalls": 0,
+    "finishedAt": "2026-12-02T07:00:00.970Z"
+  },
+  "completedRun": {
+    "version": 1,
+    "runId": "94f9a0c7-268f-435f-8ec8-89d1155e2e6c",
+    "projectRef": "llawvidldrjjqwdbgfxh",
+    "startedAt": "2026-12-02T07:01:33.926Z",
+    "status": "completed",
+    "stage": "complete",
+    "catalogProducts": 13369,
+    "searchCalls": 32,
+    "discovered": 1,
+    "processedSkipped": 37,
+    "read": 1,
+    "failedReads": 0,
+    "analyzed": 1,
+    "heldSources": 1,
+    "priceCandidates": 0,
+    "productLinked": 0,
+    "queueAdded": 1,
+    "reads": [
+      {
+        "url": "https://blog.naver.com/racylady17/224498535229",
+        "status": "read"
+      }
+    ],
+    "failures": [],
+    "databaseWrites": false,
+    "modelCalls": 0,
+    "discoveryKind": "keyword_search_verified_embedded_map",
+    "finishedAt": "2026-12-02T07:01:49.497Z"
+  },
+  "repeatRun": {
+    "version": 1,
+    "runId": "9cba662c-9b16-4e77-b314-66d5f7b8e1a6",
+    "projectRef": "llawvidldrjjqwdbgfxh",
+    "startedAt": "2026-12-02T07:03:38.968Z",
+    "status": "completed",
+    "stage": "complete",
+    "catalogProducts": 13369,
+    "searchCalls": 34,
+    "discovered": 0,
+    "processedSkipped": 38,
+    "read": 0,
+    "failedReads": 0,
+    "analyzed": 0,
+    "heldSources": 0,
+    "priceCandidates": 0,
+    "productLinked": 0,
+    "queueAdded": 0,
+    "reads": [],
+    "failures": [],
+    "databaseWrites": false,
+    "modelCalls": 0,
+    "discoveryKind": "keyword_search_verified_embedded_map",
+    "finishedAt": "2026-12-02T07:03:55.525Z"
+  },
+  "reviewQueue": {
+    "items": 5,
+    "kinds": [
+      "source",
+      "price",
+      "price",
+      "source",
+      "source"
+    ],
+    "statuses": [
+      "needs_review",
+      "needs_review",
+      "needs_review",
+      "needs_review",
+      "needs_review"
+    ]
+  },
+  "outcome": {
+    "newBodyRead": 1,
+    "newBodyHeldForMapMismatch": 1,
+    "newProductPriceCandidates": 0,
+    "repeatBodyReads": 0,
+    "repeatQueueAdded": 0,
+    "databaseWrites": 0,
+    "modelCalls": 0,
+    "recurringScheduleInstalled": false
+  },
+  "note": "The initial live search failure was retained. Later run completed after bounded search failure handling was implemented. Real cached-document replay with 2 matched products is a separate artifact, not a new-source live success claim."
+}

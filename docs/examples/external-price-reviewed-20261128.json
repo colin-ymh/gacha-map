@@ -1,0 +1,154 @@
+{
+  "version": 1,
+  "generatedAt": "2026-11-28T10:01:15.217Z",
+  "databaseWrites": false,
+  "observations": [
+    {
+      "id": "6bc68f37307510e63b4a1f8da15ad1ba58fe8617aac1379e10691c8839f44e6c",
+      "sourceKind": "external_blog",
+      "sourceUrl": "https://blog.naver.com/aria2890/224489791222",
+      "shopId": null,
+      "shopName": "텐바이텐 대학로점",
+      "shopAddress": "서울 종로구 대학로12길 31",
+      "productId": "5503a255-804b-4683-88b8-174dec30b058",
+      "productName": "슈가버니즈 폭신폭신 메지루시 액세서리",
+      "priceKrw": 4000,
+      "unit": "per_draw",
+      "observedAt": "2026-11-20T15:00:00.000Z",
+      "dateBasis": "observed",
+      "publishedAt": "2026-11-24T03:41:00.000Z",
+      "collectedAt": "2026-11-28T09:55:04.612Z",
+      "bodySha256": "0bbd4ad84df632c41b9c719e7abe4714634ba11b3503e1f874832fef8603ef9e",
+      "quotes": {
+        "shop": "매장명: 텐바이텐 대학로점(10X10)",
+        "address": "주소: 서울 종로구 대학로12길 31 자유빌딩 1층",
+        "product": "슈가바니즈 폭신폭신 마킹 액세서리 가챠",
+        "price": "가격은 1회 4,000원으로 표시되어 있었습니다."
+      },
+      "review": {
+        "reviewer": "codex-main-20261128",
+        "reviewedAt": "2026-11-28T10:01:15.217Z",
+        "shopConfirmed": true,
+        "productAndPriceConfirmed": true,
+        "note": "본문과 원문 기계 사진의 상품 구성/금액 확인. 사진 JAN 4570118184573, 공식 상품 source_url의 JAN 대조. dev/prod 상품 활성 확인. 매장은 양쪽 DB에서 미등록."
+      },
+      "blocker": "shop_registration_required",
+      "photoEvidence": {
+        "url": "https://mblogthumb-phinf.pstatic.net/MjAyNjExMjRfNyAg/MDAxNzk1NDkxNTQyMzk4.gz56hzQx9sNlmg5v2z2kWHDvDMPo9QvwQzrt4ws4ci8g.ikZvSaBBAgfj8cqKZjg7Ly5pM57uS_vvgjK8UVTDqc0g.JPEG/%ED%85%90%EB%B0%94%EC%9D%B4%ED%85%90_%ED%98%9C%ED%99%94_(12).jpg?type=w800",
+        "sha256": "7b1bcde4f620eca86bf90c3b3b0a3ed7678057e61403342525e3fa8370b944be",
+        "officialSourceUrl": "https://www.gashapon.jp/products/detail.php?jan_code=4570118184573000",
+        "reviewMethod": "원문 기계 사진에서 상품 라인업, 가격, JAN 육안 대조"
+      },
+      "proposedRegistrationId": "5085f040-b04d-40d3-9b56-3643ec27b198"
+    },
+    {
+      "id": "6e59d4fa52a4fd4da3147b87e4446f206f23ff276551f86fc37c2ea134bc8b8e",
+      "sourceKind": "external_blog",
+      "sourceUrl": "https://blog.naver.com/aria2890/224489791222",
+      "shopId": null,
+      "shopName": "텐바이텐 대학로점",
+      "shopAddress": "서울 종로구 대학로12길 31",
+      "productId": "d421f6d6-41f1-4f43-a343-0e341f5bec5f",
+      "productName": "방가방가 햄토리 마치보케 2",
+      "priceKrw": 5000,
+      "unit": "per_draw",
+      "observedAt": "2026-11-20T15:00:00.000Z",
+      "dateBasis": "observed",
+      "publishedAt": "2026-11-24T03:41:00.000Z",
+      "collectedAt": "2026-11-28T09:55:04.612Z",
+      "bodySha256": "0bbd4ad84df632c41b9c719e7abe4714634ba11b3503e1f874832fef8603ef9e",
+      "quotes": {
+        "shop": "매장명: 텐바이텐 대학로점(10X10)",
+        "address": "주소: 서울 종로구 대학로12길 31 자유빌딩 1층",
+        "product": "방가방가 햄토리 언제 오려나 2(4종)",
+        "price": "총 4종으로 구성되어 있고 가격은 1회 5,000원이었어요."
+      },
+      "review": {
+        "reviewer": "codex-main-20261128",
+        "reviewedAt": "2026-11-28T10:01:15.217Z",
+        "shopConfirmed": true,
+        "productAndPriceConfirmed": true,
+        "note": "본문과 원문 기계 사진의 상품 구성/금액 확인. 사진 JAN 4582769917042, 공식 상품 source_url의 JAN 대조. dev/prod 상품 활성 확인. 매장은 양쪽 DB에서 미등록."
+      },
+      "blocker": "shop_registration_required",
+      "photoEvidence": {
+        "url": "https://mblogthumb-phinf.pstatic.net/MjAyNjExMjRfMjk5/MDAxNzk1NDkxNTQ5NTUz.QOAgq37ThE14HUZ7FvLFitOYGTT5Lnm6y3TqbiQLekQg.qJmPFAgkGOymb0dM1q-EkgrVtbFZgMaIUO6Q13WwXS4g.JPEG/%ED%85%90%EB%B0%94%EC%9D%B4%ED%85%90_%ED%98%9C%ED%99%94_(13).jpg?type=w800",
+        "sha256": "d1b7338def7a150a4dd9de62de3922ce9869fb6b1bb5cbbd1176d5d01db8c7f8",
+        "officialSourceUrl": "https://www.gashapon.jp/products/detail.php?jan_code=4582769917042000",
+        "reviewMethod": "원문 기계 사진에서 상품 라인업, 가격, JAN 육안 대조"
+      },
+      "proposedRegistrationId": "dfe3dfb5-befb-4735-ab51-40c49bd1f7b9"
+    }
+  ],
+  "registrations": [],
+  "held": [
+    {
+      "productId": "5503a255-804b-4683-88b8-174dec30b058",
+      "sourceUrl": "https://blog.naver.com/aria2890/224489791222",
+      "reason": "shop_registration_required"
+    },
+    {
+      "productId": "d421f6d6-41f1-4f43-a343-0e341f5bec5f",
+      "sourceUrl": "https://blog.naver.com/aria2890/224489791222",
+      "reason": "shop_registration_required"
+    }
+  ],
+  "scope": "최초 준비 결과는 가격 근거 2건/미등록 매장으로 eligible 0건이었다. 사용자 승인 후 application에 기록한 dev/prod 매장 1건과 가격 2건 등록 및 API 검증을 완료했다. databaseWrites/held/registrations는 최초 준비 함수 결과다.",
+  "mappings": [
+    {
+      "productId": "5503a255-804b-4683-88b8-174dec30b058",
+      "reviewedAlias": "슈가바니즈 폭신폭신 마킹 액세서리",
+      "jan": "4570118184573"
+    },
+    {
+      "productId": "d421f6d6-41f1-4f43-a343-0e341f5bec5f",
+      "reviewedAlias": "방가방가 햄토리 언제 오려나 2",
+      "jan": "4582769917042"
+    }
+  ],
+  "proposedShop": {
+    "id": "e3e3e4b1-968d-4475-8faf-d898523b31d2",
+    "name": "텐바이텐 대학로점",
+    "address": "서울특별시 종로구 대학로12길 31 자유빌딩 1층",
+    "lat": 37.5827324,
+    "lng": 127.0035394,
+    "phone": "02-741-9010",
+    "status": "active",
+    "officialUrl": "https://m.10x10.co.kr/offshop/shopinfo.asp?shopid=streetshop011",
+    "coordinateSource": "Naver Local Search API: 텐바이텐 대학로점; roadAddress 일치; mapx/mapy WGS84 값 / 10000000"
+  },
+  "application": {
+    "status": "applied_and_verified",
+    "userApproval": "dev 검증 후 prod까지 등록",
+    "databaseWrites": true,
+    "schemaChanged": false,
+    "shopId": "e3e3e4b1-968d-4475-8faf-d898523b31d2",
+    "source": "admin",
+    "availabilityStatus": "unknown",
+    "reportedBy": null,
+    "dev": {
+      "appliedAt": "2026-11-28T10:10:13.917177Z",
+      "shopRows": 1,
+      "priceRows": 2,
+      "sqlVerified": true,
+      "apiVerified": true,
+      "replayVerified": true,
+      "replayChangedRows": false,
+      "apiUrl": "http://localhost:3000/api/shops/e3e3e4b1-968d-4475-8faf-d898523b31d2/gacha-products"
+    },
+    "prod": {
+      "appliedAt": "2026-11-28T10:10:44.929518Z",
+      "shopRows": 1,
+      "priceRows": 2,
+      "sqlVerified": true,
+      "apiVerified": true,
+      "shopApiVerified": true,
+      "apiUrl": "https://the-gacha-map.vercel.app/api/shops/e3e3e4b1-968d-4475-8faf-d898523b31d2/gacha-products"
+    },
+    "registrationIds": [
+      "5085f040-b04d-40d3-9b56-3643ec27b198",
+      "dfe3dfb5-befb-4735-ab51-40c49bd1f7b9"
+    ],
+    "sourceBodyUnchangedBeforeApply": true
+  }
+}

@@ -1,0 +1,204 @@
+{
+  "version": 1,
+  "reviewedAt": "2026-11-29T00:57:20.885Z",
+  "reviewedScope": "이미 수집한 가격 문맥 8건. 고유 상품 8개를 의미하지 않는다.",
+  "sourceBodyRequests": 0,
+  "imageRequests": 0,
+  "databaseWrites": false,
+  "reviewed": 8,
+  "accepted": 0,
+  "rejected": 8,
+  "registrationReady": 0,
+  "reasonCounts": {
+    "price_source_outdated": 5,
+    "non_capsule_event_price": 1,
+    "outside_target_region": 2
+  },
+  "decisions": [
+    {
+      "id": "64fd4f7381f9df6ea0f05d8d2bf44c67f74f80bdf6ff50ad086f3515edbe5da7",
+      "sourceUrl": "https://blog.naver.com/tnpffl123/224488281456",
+      "contextIndex": 1,
+      "bodySha256": "df1f6a33e7ebbdd02bebcd668bde87b814064b3e7ad6dd8f320396eaa5a58e86",
+      "amountsKrw": [
+        19800
+      ],
+      "status": "rejected",
+      "reason": "non_capsule_event_price",
+      "detail": "도레미랜드 본점 소개 구간의 피규어 19,800원 행사 가격이다. 캡슐 가챠의 상품별 1회 이용 가격이라는 근거가 없다. 다른 구간의 브라더굿즈/꼬꼬굿즈/가챠오션에 귀속하지 않는다.",
+      "secondaryReasons": [
+        "per_draw_unit_missing",
+        "observation_date_missing",
+        "different_shop_context"
+      ],
+      "reviewer": "codex-main",
+      "reviewedAt": "2026-11-29T00:57:20.885Z",
+      "evidenceMethod": "stored_body_and_analysis",
+      "photoReviewRequired": false,
+      "catalogMappingConfirmed": false
+    },
+    {
+      "id": "c03236e2f1ff3596faf4b83a3344dce321cbac7bcff5d0771d97acb65f103217",
+      "sourceUrl": "https://blog.naver.com/plush-voyage/224465784207",
+      "contextIndex": 1,
+      "bodySha256": "6c95a59e4e6486c343bb28c48b997b6c278992e2e9c1fb80e9ad7954584600ef",
+      "amountsKrw": [
+        6000,
+        7000
+      ],
+      "status": "rejected",
+      "reason": "price_source_outdated",
+      "detail": "2026-11-07 게시 원문. 게시일 자체가 14일 기준 밖이며 명시적 최근 관찰일도 없다. 가격 범위/여러 상품 묶음 설명으로 정확한 단일 상품 연결도 확인되지 않았다.",
+      "secondaryReasons": [
+        "observation_date_missing",
+        "product_mapping_not_confirmed",
+        "multiple_prices_or_range"
+      ],
+      "reviewer": "codex-main",
+      "reviewedAt": "2026-11-29T00:57:20.885Z",
+      "evidenceMethod": "stored_body_and_analysis",
+      "photoReviewRequired": false,
+      "catalogMappingConfirmed": false
+    },
+    {
+      "id": "71176701ff46960364fe7d8baa33c84c74a88960021ff024d10b624d9f494705",
+      "sourceUrl": "https://blog.naver.com/plush-voyage/224465784207",
+      "contextIndex": 2,
+      "bodySha256": "6c95a59e4e6486c343bb28c48b997b6c278992e2e9c1fb80e9ad7954584600ef",
+      "amountsKrw": [
+        4000,
+        17000
+      ],
+      "status": "rejected",
+      "reason": "price_source_outdated",
+      "detail": "2026-11-07 게시 원문. 게시일 자체가 14일 기준 밖이며 명시적 최근 관찰일도 없다. 가격 범위/여러 상품 묶음 설명으로 정확한 단일 상품 연결도 확인되지 않았다.",
+      "secondaryReasons": [
+        "observation_date_missing",
+        "product_mapping_not_confirmed",
+        "multiple_prices_or_range"
+      ],
+      "reviewer": "codex-main",
+      "reviewedAt": "2026-11-29T00:57:20.885Z",
+      "evidenceMethod": "stored_body_and_analysis",
+      "photoReviewRequired": false,
+      "catalogMappingConfirmed": false
+    },
+    {
+      "id": "11240a9e33ac57c2ddb99bec08e18649efe2cfb7f87c3fa7d75b3f5f4914bb2e",
+      "sourceUrl": "https://blog.naver.com/plush-voyage/224465784207",
+      "contextIndex": 3,
+      "bodySha256": "6c95a59e4e6486c343bb28c48b997b6c278992e2e9c1fb80e9ad7954584600ef",
+      "amountsKrw": [
+        4000,
+        6000,
+        7000
+      ],
+      "status": "rejected",
+      "reason": "price_source_outdated",
+      "detail": "2026-11-07 게시 원문. 게시일 자체가 14일 기준 밖이며 명시적 최근 관찰일도 없다. 가격 범위/여러 상품 묶음 설명으로 정확한 단일 상품 연결도 확인되지 않았다.",
+      "secondaryReasons": [
+        "observation_date_missing",
+        "product_mapping_not_confirmed",
+        "multiple_prices_or_range"
+      ],
+      "reviewer": "codex-main",
+      "reviewedAt": "2026-11-29T00:57:20.885Z",
+      "evidenceMethod": "stored_body_and_analysis",
+      "photoReviewRequired": false,
+      "catalogMappingConfirmed": false
+    },
+    {
+      "id": "d1cf3024726ecc88b8fc67d28a3fa9b92f7b49c9592d86cb8beada2ca82717d3",
+      "sourceUrl": "https://blog.naver.com/plush-voyage/224465784207",
+      "contextIndex": 4,
+      "bodySha256": "6c95a59e4e6486c343bb28c48b997b6c278992e2e9c1fb80e9ad7954584600ef",
+      "amountsKrw": [
+        4000,
+        6000,
+        7000
+      ],
+      "status": "rejected",
+      "reason": "price_source_outdated",
+      "detail": "2026-11-07 게시 원문. 게시일 자체가 14일 기준 밖이며 명시적 최근 관찰일도 없다. 가격 범위/여러 상품 묶음 설명으로 정확한 단일 상품 연결도 확인되지 않았다.",
+      "secondaryReasons": [
+        "observation_date_missing",
+        "product_mapping_not_confirmed",
+        "multiple_prices_or_range"
+      ],
+      "reviewer": "codex-main",
+      "reviewedAt": "2026-11-29T00:57:20.885Z",
+      "evidenceMethod": "stored_body_and_analysis",
+      "photoReviewRequired": false,
+      "catalogMappingConfirmed": false
+    },
+    {
+      "id": "41393a3b185f7179b16065518000b57ff2ee3279ab5e53381fcabb797896c770",
+      "sourceUrl": "https://blog.naver.com/plush-voyage/224465784207",
+      "contextIndex": 5,
+      "bodySha256": "6c95a59e4e6486c343bb28c48b997b6c278992e2e9c1fb80e9ad7954584600ef",
+      "amountsKrw": [
+        8000,
+        10000,
+        17000
+      ],
+      "status": "rejected",
+      "reason": "price_source_outdated",
+      "detail": "2026-11-07 게시 원문. 게시일 자체가 14일 기준 밖이며 명시적 최근 관찰일도 없다. 가격 범위/여러 상품 묶음 설명으로 정확한 단일 상품 연결도 확인되지 않았다.",
+      "secondaryReasons": [
+        "observation_date_missing",
+        "product_mapping_not_confirmed",
+        "multiple_prices_or_range"
+      ],
+      "reviewer": "codex-main",
+      "reviewedAt": "2026-11-29T00:57:20.885Z",
+      "evidenceMethod": "stored_body_and_analysis",
+      "photoReviewRequired": false,
+      "catalogMappingConfirmed": false
+    },
+    {
+      "id": "1dd1e56fe466c46643f4a215fa5d9602f82c0490d7831e5b3cd5b94500caa5ac",
+      "sourceUrl": "https://blog.naver.com/gise0918/224495058905",
+      "contextIndex": 1,
+      "bodySha256": "f32713d74af0ea3bfc45d69ce1ae19085d07797756a2ae81057f36b0b06774b0",
+      "amountsKrw": [
+        300,
+        500
+      ],
+      "status": "rejected",
+      "reason": "outside_target_region",
+      "detail": "신도림 테크노마트 라신반 구간의 지류 장당 300원/2장 500원이다. 조사 지역 밖의 일반 굿즈 가격이다.",
+      "secondaryReasons": [
+        "non_capsule_merchandise_price",
+        "different_shop_context",
+        "per_draw_unit_missing"
+      ],
+      "reviewer": "codex-main",
+      "reviewedAt": "2026-11-29T00:57:20.885Z",
+      "evidenceMethod": "stored_body_and_analysis",
+      "photoReviewRequired": false,
+      "catalogMappingConfirmed": false
+    },
+    {
+      "id": "de67af4154def144fc5cc1b44d9647e1b31383adf6ea855f1117789dd2503bdd",
+      "sourceUrl": "https://blog.naver.com/gise0918/224495058905",
+      "contextIndex": 2,
+      "bodySha256": "f32713d74af0ea3bfc45d69ce1ae19085d07797756a2ae81057f36b0b06774b0",
+      "amountsKrw": [
+        900
+      ],
+      "status": "rejected",
+      "reason": "outside_target_region",
+      "detail": "신도림 테크노마트 라신반 구간의 누이류 900원이다. 홍대·신촌·합정·연남 대상 밖이고 캡슐 가챠 1회 가격이 아니다.",
+      "secondaryReasons": [
+        "non_capsule_merchandise_price",
+        "different_shop_context",
+        "per_draw_unit_missing"
+      ],
+      "reviewer": "codex-main",
+      "reviewedAt": "2026-11-29T00:57:20.885Z",
+      "evidenceMethod": "stored_body_and_analysis",
+      "photoReviewRequired": false,
+      "catalogMappingConfirmed": false
+    }
+  ]
+}
