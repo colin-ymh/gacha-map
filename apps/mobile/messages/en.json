@@ -712,10 +712,18 @@
     "copiedTitle": "Copied",
     "copiedMessage": "Address copied to clipboard.",
     "loadError": "Unable to load shop information",
+    "loading": "Loading shop details",
     "officialBadge": "✓ Official",
     "copy": "Copy",
     "call": "Call",
-    "phoneCopiedMessage": "Phone copied to clipboard."
+    "phoneCopiedMessage": "Phone copied to clipboard.",
+    "externalChannels": {
+      "title": "External links",
+      "naver": "Naver Place",
+      "instagram": "Instagram",
+      "sharedAccount": "Shared brand account",
+      "openError": "Could not open the link."
+    }
   },
   "shopSearch": {
     "placeholderShop": "Search shop name, address",

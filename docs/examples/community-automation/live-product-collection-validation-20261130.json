@@ -1,0 +1,98 @@
+{
+  "version": 1,
+  "verifiedAt": "2026-11-29T23:42:22.865Z",
+  "scope": "Actual previously unprocessed blog: official keyword search -> raw HTML -> persistent document -> body analysis -> actual photo model -> current product DB comparison. Place review-list download was not verified.",
+  "source": {
+    "url": "https://blog.naver.com/gneoyoesmil/224497282039",
+    "title": "01. 홍대 오타쿠 투어 피규어 굿즈샵 가챠샵 추천 가격비교",
+    "publishedAt": "2026-11-29T11:50:02.037Z",
+    "bodySha256": "f37a3c0434c32945d67643a81d45d9b25031e968dc13364a56cb4f80f0b0fb79",
+    "targetPlace": {
+      "placeId": "2076113979",
+      "name": "쿄우마가챠샵 LC타워점",
+      "address": "서울특별시 마포구 양화로 186"
+    }
+  },
+  "requests": {
+    "searchCalls": 6,
+    "newBodies": 1,
+    "repeatBodyRequests": 0,
+    "newImages": 6,
+    "modelCalls": 1,
+    "databaseWrites": 0
+  },
+  "observedBodyEvidence": [
+    {
+      "shop": "쿄우마가챠샵 LC타워점",
+      "quote": "Dr.moricky 닥터 모리키 메지루시 (4,000)",
+      "amount": 4000,
+      "productId": "d76479f0-f0ee-4466-a4ba-625062abe812",
+      "kind": "author_purchase_amount",
+      "perDrawConfirmed": false
+    },
+    {
+      "shop": "쿄우마가챠샵 LC타워점",
+      "quote": "은혼 네무라세타이(6,000)",
+      "amount": 6000,
+      "productId": "f90b1ad6-be06-4547-b7b4-cb1c8095039d",
+      "kind": "author_purchase_amount",
+      "perDrawConfirmed": false
+    }
+  ],
+  "automated": {
+    "result": "failed_product_price_collection",
+    "bodyPriceContexts": 1,
+    "bodyProductLinkedCandidates": 0,
+    "bodyUnrelatedAmount": [
+      {
+        "quote": "가격은 7,500원으로 넘 비싸서 안 샀지만 여기서 처음 본 듯!",
+        "amounts": [
+          7500
+        ]
+      }
+    ],
+    "imageIndex": 2,
+    "imageObservations": 0,
+    "usage": {
+      "inputTokens": 1388,
+      "outputTokens": 19
+    },
+    "originalImageSha256": "8b6760fe011d18dbc3c1543d267da16960ca057c5e69fadb845a1a6fc2261aff"
+  },
+  "catalog": {
+    "localProducts": 10100,
+    "localProductsWithJan": 0,
+    "currentActiveProducts": 13369,
+    "currentActiveWith13DigitJan": 1666,
+    "drMorickyMissingFromLocalCatalog": true,
+    "matchedCurrentProducts": [
+      {
+        "id": "d76479f0-f0ee-4466-a4ba-625062abe812",
+        "name": "Dr.MORICKY toymini series めじるしアクセサリー",
+        "nameKo": "닥터 모리키 토이미니 시리즈 메지루시 액세서리",
+        "storedJanCode": "4582769832185000",
+        "officialSource": "https://www.gashapon.jp/products/detail.php?jan_code=4582769832185000"
+      },
+      {
+        "id": "f90b1ad6-be06-4547-b7b4-cb1c8095039d",
+        "name": "銀魂 ねむらせ隊",
+        "nameKo": "은혼",
+        "storedJanCode": "4570118196583000",
+        "officialSource": "https://www.gashapon.jp/products/detail.php?jan_code=4570118196583000"
+      }
+    ],
+    "note": "Current DB was used for read-only manual diagnosis, not a full updated automatic catalog. Stored 16-digit Bandai product keys must not be treated as valid EAN13 without validation."
+  },
+  "fixedDuringTest": [
+    "Exact _post_property.addDate fallback for relative publication date; cached HTML recovered without new body request.",
+    "Preserved current data-linktype=map placeId/name/address."
+  ],
+  "remainingFailures": [
+    "Bare parenthesized purchase amounts without 원 are missed.",
+    "Price contexts from another shop section can be associated with the target shop.",
+    "Local catalog is stale and omits JAN data.",
+    "Photo model returns no observation when machine display shows zero; body amount and product photo are not linked.",
+    "Place review list auto-download and current per-draw/observation date remain unverified."
+  ],
+  "registrationCandidates": 0
+}

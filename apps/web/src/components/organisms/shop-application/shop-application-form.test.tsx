@@ -94,3 +94,22 @@ it("keeps the draft and attachments when switching to an existing shop", async (
   expect(JSON.parse(String(form.get("payload")))).not.toHaveProperty("lat");
   expect(form.getAll("documents")).toHaveLength(1);
 });
+
+it("shows receipt rather than approval and prevents further submissions", async () => {
+  let resolve!: (response: unknown) => void;
+  const fetchMock = vi.fn(() => new Promise((done) => { resolve = done; }));
+  vi.stubGlobal("fetch", fetchMock);
+  render(<ThemeProvider theme={theme}><ShopApplicationForm shopId="target-id" shopName="홍대점" shopAddress="마포구" onBack={() => {}} /></ThemeProvider>);
+  fireEvent.change(screen.getByPlaceholderText("bizRegPlaceholder"), { target: { value: "1248100998" } });
+  fireEvent.change(screen.getByPlaceholderText("repNamePlaceholder"), { target: { value: "테스트" } });
+  fireEvent.change(screen.getByPlaceholderText("phonePlaceholder"), { target: { value: "01012345678" } });
+  fireEvent.click(screen.getByRole("checkbox"));
+  const button = screen.getByRole("button", { name: "submitClaim" });
+  fireEvent.click(button); fireEvent.click(button);
+  expect(fetchMock).toHaveBeenCalledTimes(1);
+  resolve({ ok: true });
+  expect(await screen.findByRole("heading", { name: "receiptTitle" })).toBeVisible();
+  expect(screen.getByText("receiptPending")).toBeVisible();
+  expect(screen.queryByRole("button", { name: "submitClaim" })).not.toBeInTheDocument();
+  expect(screen.queryByRole("checkbox")).not.toBeInTheDocument();
+});

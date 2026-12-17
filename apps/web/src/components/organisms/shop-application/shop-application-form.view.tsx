@@ -23,6 +23,12 @@ const Container = styled.div`
   flex-direction: column;
   height: 100%;
   overflow-y: auto;
+
+  @media (max-width: 767px) {
+    input, textarea {
+      font-size: ${({ theme }) => theme.fontSize.base};
+    }
+  }
 `;
 
 const TopBar = styled.div`
@@ -514,6 +520,25 @@ const ShopApplicationFormView = ({
     hadSelectedCandidate.current = hasSelectedCandidate;
   }, [hasSelectedCandidate]);
 
+  if (submitSuccess) {
+    return (
+      <Container>
+        <Form as="section" role="status">
+          <h1>{t("receiptTitle")}</h1>
+          {shopName && (
+            <ShopCard>
+              <ShopCardName>{shopName}</ShopCardName>
+              {shopAddress && <ShopCardAddress>{shopAddress}</ShopCardAddress>}
+            </ShopCard>
+          )}
+          <SuccessMessage>{t("success")}</SuccessMessage>
+          <InfoBox>{t("receiptPending")}</InfoBox>
+          <Button onClick={onBack}>{t("receiptConfirm")}</Button>
+        </Form>
+      </Container>
+    );
+  }
+
   return (
     <Container>
       <TopBar>
@@ -625,9 +650,11 @@ const ShopApplicationFormView = ({
                   placeholder={t("shopNamePlaceholder")}
                   maxLength={100}
                 />
-                {nameFocused && (candidates.items.length > 0 || candidates.failed) && (
-                  <CandidatePanel>
-                    {candidates.failed ? (
+                {nameFocused && (candidates.loading || candidates.items.length > 0 || candidates.failed) && (
+                  <CandidatePanel aria-busy={candidates.loading}>
+                    {candidates.loading ? (
+                      <ShopCardAddress role="status">{t("candidateLoading")}</ShopCardAddress>
+                    ) : candidates.failed ? (
                       <>
                         <ShopCardAddress role="status">{t("candidateError")}</ShopCardAddress>
                         <CandidateAction type="button" onClick={candidates.retry}>
@@ -800,7 +827,6 @@ const ShopApplicationFormView = ({
         >
           {isClaim ? t("submitClaim") : t("submitNew")}
         </Button>
-        {submitSuccess && <SuccessMessage>{t("success")}</SuccessMessage>}
         {submitError && <SubmitErrorMessage>{submitError}</SubmitErrorMessage>}
       </Footer>
     </Container>

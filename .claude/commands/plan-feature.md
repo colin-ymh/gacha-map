@@ -1,19 +1,5 @@
-Plan the implementation for: $ARGUMENTS
+# plan-feature
 
-Follow the Explore → Plan workflow before writing code.
+요청 인자: $ARGUMENTS
 
-Instructions:
-1. Read `CLAUDE.md`, `docs/workflow.md`, `docs/architecture.md`, and `docs/features.md` first.
-2. Identify the user goal, current MVP scope, and constraints.
-3. Find the most relevant files, routes, components, types, and docs.
-4. Do not implement yet. Stay in planning mode.
-5. Produce a practical implementation plan that the main session can approve or revise.
-
-Output format:
-- Request summary
-- Goal
-- In-scope / out-of-scope
-- Relevant files and why
-- Proposed implementation steps
-- Risks or open questions
-- Success criteria
+저장소 루트 기준 `docs/codex/workflows.md`의 [plan-feature](../../docs/codex/workflows.md#plan-feature) 절을 따른다.

@@ -1,0 +1,90 @@
+// @vitest-environment node
+import { execFile } from "node:child_process";
+import { promisify } from "node:util";
+import { mkdtemp, writeFile, readFile } from "node:fs/promises";
+import { tmpdir } from "node:os";
+import { join, resolve } from "node:path";
+import { expect, it } from "vitest";
+import { withPriceCollectionStore } from "../price-collection-store";
+
+it("실제 CLI로 저장→중복 제외→분석→수동 검수→등록 준비까지 DB/네트워크 없이 연결한다", async () => {
+  const dir = await mkdtemp(join(tmpdir(), "gacha-price-cli-test-"));
+  const shop = { id: "10000000-0000-4000-a000-000000000001", name: "테스트샵 홍대점", address: "서울 마포구 양화로 188", status: "active" };
+  const product = { id: "20000000-0000-4000-a000-000000000001", name: "고양이 피규어 2탄", status: "active", seriesNames: ["고양이"] };
+  const target = { region: "홍대" as const, shop, aliases: ["테스트샵"], query: "테스트샵 홍대 가격" };
+  const publication = new Date(Date.now() - 86_400_000);
+  const date = new Date(publication.getTime() + 9 * 3_600_000).toISOString().slice(0, 10);
+  const [y, m, d] = date.split("-");
+  const dateQuote = `${y}년 ${m}월 ${d}일 방문 기록입니다.`;
+  const price = "고양이 피규어 2탄은 1회 5,000원입니다.";
+  const item = { url: "https://blog.naver.com/test_author/123", title: "가격 후기", publishedDate: date.replaceAll("-", ""), targetIds: [shop.id] };
+  const doc = { url: item.url, title: item.title, text: `${shop.name} ${shop.address}\n${dateQuote}\n${price}\n다양한 캐릭터와 가챠가 있어 가격을 확인하고 구매할 수 있는 매장입니다. 상품별 기계에 안내가 있습니다.`, publishedAt: publication.toISOString(), collectedAt: new Date(Date.now() - 60_000).toISOString() };
+  const save = async (file: string, value: unknown) => writeFile(join(dir, file), JSON.stringify(value));
+  const catalog = { version: 1, source: "supabase_active_products", capturedAt: new Date().toISOString(), total: 1, products: [{ ...product, taxonomy: { series: [], lines: [] } }], coverage: { validJanProducts: 0, unsupportedJanProducts: 0 },
+    taxonomy: { capturedAt: new Date().toISOString(), seriesLinkedProducts: 0, lineLinkedProducts: 0 } };
+  await save("targets.json", { version: 1, targets: [target] }); await save("catalog.json", catalog);
+  const execute = (...args: string[]) => promisify(execFile)(process.execPath, ["--import", "tsx", resolve("scripts/collect-price-sources.ts"), ...args, "--output", dir], { timeout: 10_000 });
+  const discovered = await execute("discover", "--input", join(dir, "targets.json"), "--mode", "sources");
+  expect(discovered.stdout).toContain('"searchCalls":0');
+  await withPriceCollectionStore(dir, async s => { await s.saveJson("discovery.json", { targets: [target], queue: [item] }); await s.consume(item, async () => doc); });
+  expect((await execute("read")).stdout).toContain('"skipped":1');
+  expect((await execute("analyze", "--catalog", join(dir, "catalog.json"))).stdout).toContain('"analyzed":1');
+  expect((await execute("analyze", "--catalog", join(dir, "catalog.json"))).stdout).toContain('"analyzed":0');
+  const stateBeforeReanalysis = await readFile(join(dir, "state.json"), "utf8");
+  expect((await execute("reanalyze", "--source-url", item.url, "--catalog", join(dir, "catalog.json"))).stdout).toContain('"productLinked":1');
+  expect(await readFile(join(dir, "state.json"), "utf8")).toBe(stateBeforeReanalysis);
+  await execute("track", "--source-id", "test_author", "--target-ids", shop.id, "--note", "회귀 자료의 지점/가격 근거 검수");
+  const snapshot = { version: 1, capturedAt: new Date().toISOString(), shops: [shop], existing: [] };
+  await save("snapshot.json", snapshot);
+  await save("reviews.json", { version: 1, reviews: [{ url: item.url, shopId: shop.id, productId: product.id, priceKrw: 5000,
+    quotes: { shop: shop.name, address: shop.address, product: product.name, price }, observation: { date, quote: dateQuote },
+    review: { reviewer: "fixture-reviewer", reviewedAt: new Date().toISOString(), shopConfirmed: true, productAndPriceConfirmed: true, note: "합성 원문 전체 흐름 검수" } }] });
+  const args = ["prepare", "--input", join(dir, "reviews.json"), "--catalog", join(dir, "catalog.json"), "--snapshot", join(dir, "snapshot.json")];
+  expect((await execute(...args)).stdout).toContain('"registrations":1');
+  const before = await readFile(join(dir, "prepared-registrations.json"), "utf8");
+  expect(JSON.parse(before).databaseWrites).toBe(false);
+  await save("snapshot.json", { ...snapshot, projectRef: "epcsyfirxeqzjfnltcai" });
+  const autoArgs = ["register-dev", "--input", join(dir, "targets.json"), "--catalog", join(dir, "catalog.json"), "--snapshot", join(dir, "snapshot.json"), "--project-ref", "epcsyfirxeqzjfnltcai"];
+  expect((await execute(...autoArgs)).stdout).toContain('"auto_price_dry_run"');
+  await expect(execute("run", "--input", join(dir, "targets.json"), "--project-ref", "llawvidldrjjqwdbgfxh", "--register-dev", "yes")).rejects.toMatchObject({ stderr: expect.stringContaining("가격 조사 실패") });
+  await save("snapshot.json", { ...snapshot, capturedAt: "2000-01-01T00:00:00Z" });
+  await expect(execute(...args)).rejects.toThrow();
+  expect(await readFile(join(dir, "prepared-registrations.json"), "utf8")).toBe(before);
+  await save("catalog.json", { ...catalog, capturedAt: "2000-01-01T00:00:00Z" });
+  await expect(execute("reanalyze", "--source-url", item.url, "--catalog", join(dir, "catalog.json"))).rejects.toMatchObject({ stderr: expect.stringContaining("24시간") });
+}, 20_000);
+
+it("플레이스 목록 입력을 기본으로 큐를 만들고 연결 근거·중복 제외·입력 실패 시 기존 큐를 보존한다", async () => {
+  const dir = await mkdtemp(join(tmpdir(), "gacha-place-cli-test-"));
+  const shop = { id: "10000000-0000-4000-a000-000000000001", name: "테스트샵 홍대점", address: "서울 마포구 양화로 188" };
+  const target = { region: "홍대", shop, aliases: [], query: "보조 검색용", naverPlaceId: "123456789" };
+  const date = new Date(Date.now() - 86_400_000), capturedAt = new Date(Date.now() - 60_000).toISOString();
+  const item = { url: "https://blog.naver.com/test_author/123", title: "주말에 다녀온 곳", publishedDate: new Date(date.getTime() + 9 * 3_600_000).toISOString().slice(0, 10).replaceAll("-", "") };
+  const snapshot = { version: 1, capturedAt, places: [{ shopId: shop.id, placeId: target.naverPlaceId, placeName: shop.name, placeAddress: shop.address, sourceUrl: "https://m.place.naver.com/place/123456789/review/ugc", reviews: [item] }] };
+  const save = async (file: string, value: unknown) => writeFile(join(dir, file), JSON.stringify(value));
+  await save("targets.json", { version: 1, targets: [target] }); await save("reviews.json", snapshot);
+  const guard = join(dir, "network-guard.mjs");
+  await writeFile(guard, 'globalThis.fetch = async () => { throw new Error("unexpected_network_request"); };');
+  const execute = (...args: string[]) => promisify(execFile)(process.execPath, ["--import", guard, "--import", "tsx", resolve("scripts/collect-price-sources.ts"), ...args, "--output", dir], { timeout: 10_000 });
+  const args = ["discover", "--input", join(dir, "targets.json"), "--place-reviews", join(dir, "reviews.json")];
+  const first = await execute(...args);
+  expect(first.stdout).toContain('"discoveryKind":"place_review_list_import"');
+  expect(first.stdout).toContain('"queue":1'); expect(first.stdout).toContain('"searchCalls":0');
+  const before = await readFile(join(dir, "discovery.json"), "utf8"), discovery = JSON.parse(before);
+  expect(discovery.placeConnections[0].places[0].placeId).toBe(target.naverPlaceId);
+  expect(discovery.databaseWrites).toBe(false);
+  expect(JSON.parse(await readFile(join(dir, discovery.evidenceFile), "utf8"))).toEqual(snapshot);
+  await expect(execute("discover", "--input", join(dir, "targets.json"))).rejects.toMatchObject({ stderr: expect.stringContaining("--place-reviews") });
+  expect(await readFile(join(dir, "discovery.json"), "utf8")).toBe(before);
+  await save("reviews.json", { ...snapshot, places: [{ ...snapshot.places[0], placeId: "987654321" }] });
+  await expect(execute(...args)).rejects.toMatchObject({ stderr: expect.stringContaining("naverPlaceId") });
+  expect(await readFile(join(dir, "discovery.json"), "utf8")).toBe(before);
+  await save("reviews.json", snapshot);
+  await withPriceCollectionStore(dir, async s => { await s.consume({ ...item, targetIds: [shop.id] }, async () => ({ url: item.url, title: item.title, text: `${shop.name} ${shop.address} 가챠 기계의 상품과 가격을 확인했습니다. 여러 종류의 캐릭터 캡슐토이가 있고 방문일의 기계 가격표를 기록했습니다.`, publishedAt: date.toISOString(), collectedAt: capturedAt })); });
+  expect((await execute("read")).stdout).toContain('"skipped":1');
+  const again = await execute(...args);
+  expect(again.stdout).toContain('"queue":0'); expect(again.stdout).toContain('"processedSkipped":1');
+  await expect(execute(...args, "--mode", "all")).rejects.toMatchObject({ stderr: expect.stringContaining("혼합") });
+  expect((await execute("discover", "--input", join(dir, "targets.json"), "--mode", "sources")).stdout).toContain('"discoveryKind":"keyword_search"');
+  expect(JSON.parse(await readFile(join(dir, discovery.evidenceFile), "utf8"))).toEqual(snapshot);
+}, 20_000);

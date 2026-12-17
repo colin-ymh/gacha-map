@@ -35,6 +35,8 @@ import ReviewSection from "@/components/organisms/review/ReviewSection";
 import GachaSection from "@/components/organisms/gacha/GachaSection";
 import TabBar, { type TabKey } from "@/components/molecules/TabBar";
 import ShopDetailSkeleton from "@/components/organisms/shop/ShopDetailSkeleton";
+import ShopExternalChannels from "@/components/organisms/shop/ShopExternalChannels";
+import { infoStyles } from "@/components/organisms/shop/shop-info.styles";
 import type { ShopDetail, QuickReportKind } from "@gacha-map/shared";
 import type { Review } from "@/types/review";
 import { useTranslation } from "react-i18next";
@@ -44,7 +46,6 @@ import {
   PRIMARY_BG,
   TEXT_DARK,
   TEXT_GRAY,
-  GRAY_100,
   BORDER,
   WHITE,
   BLACK,
@@ -52,7 +53,9 @@ import {
 } from "@/constants/colors";
 import { WishToastProvider } from "@/components/ui/WishToast";
 
-const API_BASE = process.env.EXPO_PUBLIC_API_URL ?? "";
+const API_BASE =
+  (__DEV__ && process.env.EXPO_PUBLIC_PREVIEW_API_URL) ||
+  (process.env.EXPO_PUBLIC_API_URL ?? "");
 
 export default function ShopDetailScreen() {
   const router = useRouter();
@@ -240,7 +243,13 @@ export default function ShopDetailScreen() {
   });
 
   if (loading) {
-    return <ShopDetailSkeleton />;
+    return (
+      <ShopDetailSkeleton
+        onBack={() => router.back()}
+        backLabel={t("shopDetail.back")}
+        loadingLabel={t("shop.loading")}
+      />
+    );
   }
 
   if (!shop) {
@@ -526,6 +535,10 @@ export default function ShopDetailScreen() {
               </>
             )}
 
+            {id && shop.id === id && (
+              <ShopExternalChannels key={id} apiBase={API_BASE} shopId={id} />
+            )}
+
             {/* 설명 */}
             {shop.description && (
               <>
@@ -758,37 +771,6 @@ const headerStyles = StyleSheet.create({
     width: StyleSheet.hairlineWidth,
     height: 24,
     backgroundColor: GLASS_BORDER,
-  },
-});
-
-const infoStyles = StyleSheet.create({
-  row: {
-    flexDirection: "row",
-    alignItems: "center",
-    paddingHorizontal: 16,
-    paddingVertical: 14,
-    gap: 12,
-  },
-  rowIcon: {
-    width: 20,
-  },
-  rowText: {
-    flex: 1,
-    fontSize: 14,
-    color: TEXT_DARK,
-  },
-  iconBtn: {
-    width: 34,
-    height: 34,
-    borderRadius: 17,
-    backgroundColor: GRAY_100,
-    alignItems: "center",
-    justifyContent: "center",
-  },
-  divider: {
-    height: StyleSheet.hairlineWidth,
-    backgroundColor: BORDER,
-    marginHorizontal: 16,
   },
 });
 

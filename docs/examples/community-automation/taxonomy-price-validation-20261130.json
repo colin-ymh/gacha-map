@@ -1,0 +1,213 @@
+{
+  "version": 1,
+  "verifiedAt": "2026-11-30T04:17:50.157Z",
+  "scope": "Actual stored blog and full product catalog reanalyzed using existing canonical taxonomy. Network disabled during actual CLI validation.",
+  "source": {
+    "url": "https://blog.naver.com/gneoyoesmil/224497282039",
+    "title": "01. 홍대 오타쿠 투어 피규어 굿즈샵 가챠샵 추천 가격비교",
+    "publishedAt": "2026-11-29T11:50:02.037Z",
+    "bodySha256": "f37a3c0434c32945d67643a81d45d9b25031e968dc13364a56cb4f80f0b0fb79",
+    "targetPlace": {
+      "placeId": "2076113979",
+      "name": "쿄우마가챠샵 LC타워점",
+      "address": "서울특별시 마포구 양화로 186"
+    }
+  },
+  "catalog": {
+    "total": 13369,
+    "capturedAt": "2026-11-29T23:57:22.888Z",
+    "taxonomy": {
+      "capturedAt": "2026-11-30T02:09:23.200Z",
+      "seriesLinkedProducts": 7356,
+      "lineLinkedProducts": 1123
+    }
+  },
+  "databaseReadVerification": {
+    "activeCanonicalSeries": 3411,
+    "seriesRelations": 7874,
+    "lineRelations": 1130,
+    "countsAndWatermarksUnchangedDuringExport": true,
+    "newAliasesCreated": 0,
+    "classificationChanges": 0
+  },
+  "before": [
+    {
+      "label": "Dr.moricky 닥터 모리키 메지루시",
+      "amountsKrw": [
+        4000
+      ],
+      "basis": "name_tokens",
+      "candidateCount": 1
+    },
+    {
+      "label": "은혼 네무라세타이",
+      "amountsKrw": [
+        6000
+      ],
+      "basis": "series_only",
+      "candidateCount": 10
+    }
+  ],
+  "after": [
+    {
+      "label": "Dr.moricky 닥터 모리키 메지루시",
+      "shopId": "dcf7407a-b689-472f-aa0d-9c2a23ebfd58",
+      "amountsKrw": [
+        4000
+      ],
+      "basis": "taxonomy_series_line",
+      "candidateCount": 1,
+      "products": [
+        {
+          "id": "d76479f0-f0ee-4466-a4ba-625062abe812",
+          "name": "닥터 모리키 토이미니 시리즈 메지루시 액세서리"
+        }
+      ],
+      "taxonomyEvidence": {
+        "series": [
+          {
+            "ids": [
+              "b84cb758-678b-4e30-ab45-2f387ac6c21e"
+            ],
+            "terms": [
+              "Dr.MORICKY"
+            ]
+          }
+        ],
+        "lines": [
+          {
+            "ids": [
+              "247e2fbb-79cf-4d0b-b08f-96fe2eb0a675"
+            ],
+            "terms": [
+              "메지루시"
+            ]
+          }
+        ],
+        "ambiguousAliases": false,
+        "axisOverlaps": [
+          {
+            "terms": [
+              "메지루시"
+            ],
+            "seriesIds": [
+              "1c7c52fb-73cc-4671-adf2-8f22ecbed390"
+            ]
+          }
+        ],
+        "requestedVersions": [],
+        "relations": [
+          {
+            "productId": "d76479f0-f0ee-4466-a4ba-625062abe812",
+            "series": [
+              {
+                "id": "b84cb758-678b-4e30-ab45-2f387ac6c21e",
+                "relationType": "primary",
+                "confidence": 1,
+                "source": "name_parts"
+              }
+            ],
+            "lines": [
+              {
+                "id": "247e2fbb-79cf-4d0b-b08f-96fe2eb0a675",
+                "relationType": "line",
+                "confidence": 1,
+                "source": "known_product_line_term"
+              }
+            ]
+          }
+        ]
+      },
+      "unit": "unknown",
+      "status": "needs_review",
+      "reasons": [
+        "manual_review_required",
+        "currency_inferred_from_purchase_context",
+        "per_draw_unit_missing",
+        "observation_date_missing"
+      ]
+    },
+    {
+      "label": "은혼 네무라세타이",
+      "shopId": "dcf7407a-b689-472f-aa0d-9c2a23ebfd58",
+      "amountsKrw": [
+        6000
+      ],
+      "basis": "taxonomy_series_line",
+      "candidateCount": 1,
+      "products": [
+        {
+          "id": "f90b1ad6-be06-4547-b7b4-cb1c8095039d",
+          "name": "은혼"
+        }
+      ],
+      "taxonomyEvidence": {
+        "series": [
+          {
+            "ids": [
+              "8253b818-50af-414c-931d-456d139d3c54"
+            ],
+            "terms": [
+              "은혼"
+            ]
+          }
+        ],
+        "lines": [
+          {
+            "ids": [
+              "78dc8805-8cdb-4c84-9bd4-01f8e2b35771"
+            ],
+            "terms": [
+              "네무라세타이"
+            ]
+          }
+        ],
+        "ambiguousAliases": false,
+        "axisOverlaps": [],
+        "requestedVersions": [],
+        "relations": [
+          {
+            "productId": "f90b1ad6-be06-4547-b7b4-cb1c8095039d",
+            "series": [
+              {
+                "id": "8253b818-50af-414c-931d-456d139d3c54",
+                "relationType": "primary",
+                "confidence": 1,
+                "source": "name_parts"
+              }
+            ],
+            "lines": [
+              {
+                "id": "78dc8805-8cdb-4c84-9bd4-01f8e2b35771",
+                "relationType": "line",
+                "confidence": 1,
+                "source": "known_product_line_term"
+              }
+            ]
+          }
+        ]
+      },
+      "unit": "unknown",
+      "status": "needs_review",
+      "reasons": [
+        "manual_review_required",
+        "currency_inferred_from_purchase_context",
+        "per_draw_unit_missing",
+        "observation_date_missing"
+      ]
+    }
+  ],
+  "oldWrongShopAmountExcluded": true,
+  "processingStateUnchanged": true,
+  "bodyHashUnchanged": true,
+  "sourceRequests": 0,
+  "imageRequests": 0,
+  "modelCalls": 0,
+  "databaseWrites": 0,
+  "registrationCandidates": 0,
+  "remaining": [
+    "Purchase amounts still lack explicit per-draw unit and exact observation date.",
+    "Taxonomy matching is independent of image/OCR/JAN verification.",
+    "Unknown or multiple taxonomy combinations remain pending; no automatic registration."
+  ]
+}

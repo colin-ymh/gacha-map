@@ -372,6 +372,43 @@ npm run generate:gacha-product-ko-names -- --dry-run --limit=5
 
 번호는 필터링한 배열의 index가 아니라 저장된 양의 정수 `sort_order`를 사용한다. 유효한 번호가 없으면 `구성품`을 반환한다. `roll-stats`와 `collection`의 `variantNameKo`, 공개 공유 화면과 OG 이미지도 같은 규칙을 쓴다. 공유 화면의 번호 문구는 해당 locale로 표시한다. 원문 이름이 없는 구성품은 정상 상태이며 이미지에서 임의 이름을 생성하지 않는다. 상품 대표명의 한국어 번역 정책은 유지한다.
 
+### `GET /api/shops/[id]/external-profiles`
+
+활성 매장의 확인된 네이버 플레이스·Instagram 연결만 반환한다. 발견 후보, 미연결, 검수/거절 상태는 공개하지 않는다. 프로필 연결은 사업자 소유권 인증이나 상품·가격 검증을 의미하지 않는다.
+
+Collector가 연결한 Instagram은 같은 원문 URL의 네이버 부모 연결이 verified일 때만 공개한다. 부모 연결을 검수 보류하면 종속 Instagram도 공개에서 제외한다. 수동 검증한 Instagram 연결은 독립 근거로 유지한다.
+
+응답: `{ shop_id: string, profiles: ShopExternalProfile[] }` (최대 2개).
+각 프로필은 `provider` (`naver`/`instagram`), 정확한 `profile_url`, `username`, `display_name`, `biography`, `address`, `category`, `image_url`, `website_url`, `last_verified_at`, `is_shared`를 포함한다. 선택적인 소개/이미지/웹사이트는 `null`일 수 있다. `last_verified_at`은 지점 연결 근거 확인 시각이며 메타데이터를 읽었다는 이유로 갱신하지 않는다. 공용 인스타 계정은 여러 매장에 연결될 수 있으며 `is_shared=true`다.
+
+`400`: 잘못된 매장 ID. `404`: 미존재/비활성 매장. `503`: 저장소/스키마 장애(빈 목록 성공으로 대체하지 않음). 연결이 없는 정상 매장은 `200`과 빈 배열이다. 성공 응답은 `no-store`. 원본 근거, 대기 제안, 거절 사유, 내부 source key/해시 및 수집 재시도 상태는 서버 전용이며 공개하지 않는다.
+
+### `GET /api/shops/[id]/instagram-products`
+
+샵의 최근 14일 Instagram 상품 공지를 별도 출처로 조회한다. `limit`은 1~50 정수(기본 20)이며 활성 매장만 조회한다. 기존 사업자 등록/사용자 제보 목록은 수정하지 않는다. 신규 스키마 운영 적용 전에는 배포하지 않는다.
+
+```ts
+{
+  shop_id: string;
+  source: "instagram_announcement";
+  is_realtime_stock: false;
+  max_age_days: 14;
+  offers: Array<{
+    product_id: string;
+    product_name_ko: string | null;
+    official_image_url: string | null;
+    price_krw: number | null;
+    price_unit: "per_play" | "per_piece" | "set" | "unknown";
+    announcement: "arrived" | "restocked" | "sold_out";
+    observed_at: string; // 원문 게시 시각, 실제 입고 시각으로 단정하지 않음
+    source_url: string;
+    source_account: string;
+  }>;
+}
+```
+
+매장·상품 연결이 검증된 공지만 반환하고 상품별 가장 최근 공지를 사용한다. 미공개 가격은 `null`, 일본 정가는 환산하지 않는다. `set` 가격을 1회 가격으로 해석하지 않는다. 예정/검수/기한 경과 공지는 제외하며 현재 재고를 보장하지 않는다. 원문 전체, 검수 메모, 수집 커서/인증값은 노출하지 않는다. 잘못된 입력 `400`, 미존재/비활성 매장 `404`, 저장소·스키마 장애 `503`. 성공 응답은 `no-store`다.
+
 ## Gacha Roll
 
 무료 일일 뽑기 게임 기능. 기획: Notion [🎰 가챠 돌려보기 기획] / [🎲 가챠 뽑기 통계/기록 기획]. DB: `gacha_roll_results`.
@@ -545,7 +582,7 @@ interface GachaCollectionVariant {
 
 ### `GET /api/auth/callback`
 
-Supabase PKCE 콜백 (Google OAuth). `?code=` 파라미터를 세션으로 교환 후 홈으로 리다이렉트.
+Supabase PKCE 콜백 (Google·Apple OAuth). `?code=` 파라미터를 세션으로 교환한다. `returnUrl`을 우선 사용하고 기존 `next`도 지원한다. 동일 오리진 경로와 쿼리(예: `/ko/shop-application?shopId=<UUID>`)를 보존하고, 외부 URL 또는 생략 시 `/`로 이동한다.
 
 ### `GET /api/auth/kakao`
 
@@ -962,3 +999,21 @@ interface AdminReportItem {
   error: string;
 } // HTTP 400 | HTTP 401 | HTTP 403 | HTTP 404 | HTTP 409 | HTTP 500
 ```
+
+### `GET /api/internal/support-intake`
+
+운영 접수 작업이 앱 제보와 사업자 등록 신청의 메타데이터를 읽는 서버 전용 API다. `Authorization: Bearer <SUPPORT_INTAKE_SECRET>`이 필요하다.
+
+| 파라미터 | 설명 |
+| --- | --- |
+| `source` | `report` 또는 `application` |
+| `since` | 시간대가 포함된 ISO 8601 시각 |
+| `afterId` | 선택. 직전 페이지의 마지막 접수 UUID |
+
+한 번에 최대 50건을 `(createdAt, id)` 오름차순으로 반환한다. 첫 호출에는 `since` 시각을 포함한다. 이후 마지막 행의 `createdAt`과 `id`를 그대로 `since`와 `afterId`로 전달한다.
+
+```ts
+{ events: Array<{ id: string; createdAt: string; kind: string }> }
+```
+
+인증 실패는 `401`, 잘못된 입력은 `400`, 저장소 조회 실패는 `503`을 반환한다. 응답은 캐시하지 않는다.

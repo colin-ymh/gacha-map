@@ -31,6 +31,9 @@ package-lock.json
 .playwright-mcp/
 .idea/
 .rtk/
+apps/web/.local/price-collection/
+/supabase/.temp/
+/output/recruitment/*-recruitment-status.txt
 
 # Android debug keystore
 android/app/debug.keystore

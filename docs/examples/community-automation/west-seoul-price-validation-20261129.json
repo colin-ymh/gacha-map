@@ -1,0 +1,78 @@
+{
+  "version": 1,
+  "verifiedAt": "2026-11-29T00:50:06.086645+00:00",
+  "scope": "저장 전용 새 글 수집 구현의 실제 소량 검증. 가격 등록/사진 자동 판독 검증이 아님.",
+  "targetRegions": [
+    "홍대",
+    "신촌",
+    "합정",
+    "연남"
+  ],
+  "targetCount": 16,
+  "searchCalls": 32,
+  "discoveryCandidates": 53,
+  "attemptedUniqueDocuments": 6,
+  "readAndAnalyzedDocuments": 4,
+  "failedDocuments": 2,
+  "unreviewedPriceContexts": 8,
+  "productMatchedPriceContexts": 0,
+  "trackedSources": 1,
+  "repeatRead": {
+    "read": 0,
+    "skipped": 6,
+    "networkBodyRequests": 0
+  },
+  "modelCalls": 0,
+  "databaseWrites": false,
+  "sources": [
+    {
+      "url": "https://blog.naver.com/haeunkimgood/224467878583",
+      "publishedAt": "2026-11-06T17:38:00.000Z",
+      "priceContexts": 0,
+      "productMentions": 0,
+      "sourceIssues": []
+    },
+    {
+      "url": "https://blog.naver.com/gise0918/224495058905",
+      "publishedAt": "2026-11-27T13:00:00.000Z",
+      "priceContexts": 2,
+      "productMentions": 0,
+      "sourceIssues": [
+        "shop_evidence_missing_or_ambiguous"
+      ]
+    },
+    {
+      "url": "https://blog.naver.com/tnpffl123/224488281456",
+      "publishedAt": "2026-11-23T04:16:00.000Z",
+      "priceContexts": 1,
+      "productMentions": 0,
+      "sourceIssues": [
+        "shop_evidence_missing_or_ambiguous"
+      ]
+    },
+    {
+      "url": "https://blog.naver.com/plush-voyage/224465784207",
+      "publishedAt": "2026-11-07T01:00:00.000Z",
+      "priceContexts": 5,
+      "productMentions": 0,
+      "sourceIssues": []
+    }
+  ],
+  "failures": [
+    {
+      "url": "https://blog.naver.com/05_01_/224489168883",
+      "reason": "document_publication_invalid",
+      "attempts": 2
+    },
+    {
+      "url": "https://blog.naver.com/dog_dada/224496295115",
+      "reason": "document_publication_invalid",
+      "attempts": 2
+    }
+  ],
+  "offlineCliFlow": {
+    "passed": true,
+    "prepareSyntheticRegistrations": 1,
+    "databaseWrites": false
+  }
+}
