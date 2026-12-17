@@ -1,121 +1,78 @@
-import { View, StyleSheet, ScrollView } from "react-native";
+import { StyleSheet, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
+import { GlassBackButton } from "@/components/ui/GlassBackButton";
 import { SkeletonBone, SkeletonCircle } from "@/components/ui/Skeleton";
-import { WHITE, BORDER } from "@/constants/colors";
+import { BORDER, WHITE } from "@/constants/colors";
 
-export default function ShopDetailSkeleton() {
+interface Props {
+  onBack: () => void;
+  backLabel: string;
+  loadingLabel: string;
+}
+
+export default function ShopDetailSkeleton({ onBack, backLabel, loadingLabel }: Props) {
   return (
     <SafeAreaView style={styles.root} edges={["top"]}>
-      {/* 헤더: 뒤로가기 | flex공백 | heart | megaphone */}
       <View style={styles.header}>
-        <SkeletonBone width={24} height={24} borderRadius={4} />
-        <View style={{ flex: 1 }} />
-        <SkeletonCircle size={22} style={{ marginRight: 8 }} />
-        <SkeletonCircle size={22} />
+        <GlassBackButton onPress={onBack} accessibilityLabel={backLabel} />
+        <SkeletonBone width={88} height={40} borderRadius={20} />
       </View>
 
-      <ScrollView showsVerticalScrollIndicator={false} style={{ flex: 1 }}>
-        {/* 가게명 + 찜 수 */}
+      <View
+        accessible
+        accessibilityRole="progressbar"
+        accessibilityLabel={loadingLabel}
+        accessibilityState={{ busy: true }}
+      >
         <View style={styles.nameArea}>
-          <View style={{ flexDirection: "row", alignItems: "center" }}>
-            <SkeletonBone width="65%" height={22} style={{ flex: 1 }} />
-            <SkeletonBone width={40} height={15} style={{ marginLeft: 8 }} />
-          </View>
-          <SkeletonBone
-            width={70}
-            height={20}
-            borderRadius={9999}
-            style={{ marginTop: 8 }}
-          />
+          <SkeletonBone width="44%" height={26} />
+          <SkeletonBone width={34} height={14} />
         </View>
 
-        {/* 기본 정보 영역 */}
-        <View style={styles.infoArea}>
-          {/* 주소 행 */}
-          <View style={styles.infoRow}>
-            <SkeletonBone width="70%" height={14} style={{ flex: 1 }} />
-            <SkeletonBone
-              width={42}
-              height={26}
-              borderRadius={6}
-              style={{ marginLeft: 8 }}
-            />
-            <SkeletonBone
-              width={58}
-              height={26}
-              borderRadius={6}
-              style={{ marginLeft: 6 }}
-            />
+        <View style={styles.infoRow}>
+          <SkeletonCircle size={20} />
+          <View style={styles.body}>
+            <SkeletonBone width="92%" height={14} />
           </View>
-
-          {/* 전화 행 */}
-          <View style={styles.divider} />
-          <View style={styles.infoRow}>
-            <SkeletonBone width={64} height={13} style={{ marginRight: 8 }} />
-            <SkeletonBone width="45%" height={14} style={{ flex: 1 }} />
-            <SkeletonBone
-              width={36}
-              height={26}
-              borderRadius={6}
-              style={{ marginLeft: 6 }}
-            />
-            <SkeletonBone
-              width={36}
-              height={26}
-              borderRadius={6}
-              style={{ marginLeft: 6 }}
-            />
+          <SkeletonCircle size={34} />
+          <SkeletonCircle size={34} />
+        </View>
+        <View style={styles.infoDivider} />
+        <View style={styles.infoRow}>
+          <SkeletonCircle size={20} />
+          <View style={styles.body}>
+            <SkeletonBone width="52%" height={14} />
           </View>
-
-          {/* 운영시간 행 */}
-          <View style={styles.divider} />
-          <View style={styles.infoRow}>
-            <SkeletonBone width={64} height={13} style={{ marginRight: 8 }} />
-            <SkeletonBone width="50%" height={14} />
-          </View>
+          <SkeletonCircle size={34} />
+          <SkeletonCircle size={34} />
         </View>
 
-        {/* 탭바 */}
         <View style={styles.tabBar}>
-          <View style={styles.tabItem}>
-            <SkeletonBone
-              width="60%"
-              height={14}
-              style={{ alignSelf: "center" }}
-            />
-            <View style={styles.tabActiveUnderline} />
+          <View style={styles.tab}>
+            <SkeletonBone width={42} height={14} />
           </View>
-          <View style={styles.tabItem}>
-            <SkeletonBone
-              width="60%"
-              height={14}
-              style={{ alignSelf: "center" }}
-            />
+          <View style={styles.tab}>
+            <SkeletonBone width={42} height={14} />
           </View>
         </View>
 
-        {/* 상품 카드 */}
-        <View style={{ paddingHorizontal: 16 }}>
-          {[0, 1, 2].map((i) => (
-            <View key={i} style={styles.productRow}>
-              <SkeletonBone width={72} height={72} borderRadius={8} />
-              <View style={styles.productInfo}>
-                <SkeletonBone
-                  width="70%"
-                  height={15}
-                  style={{ marginBottom: 6 }}
-                />
-                <SkeletonBone
-                  width="45%"
-                  height={13}
-                  style={{ marginBottom: 6 }}
-                />
-                <SkeletonBone width="55%" height={12} />
-              </View>
+        <View style={styles.products}>
+          <View style={styles.productRow}>
+            <SkeletonBone width={64} height={64} borderRadius={10} />
+            <View style={styles.productInfo}>
+              <SkeletonBone width="52%" height={14} />
+              <SkeletonBone width="29%" height={12} />
             </View>
-          ))}
+          </View>
+          <View style={styles.productRow}>
+            <SkeletonBone width={64} height={64} borderRadius={10} />
+            <View style={styles.productInfo}>
+              <SkeletonBone width="40%" height={14} />
+              <SkeletonBone width="23%" height={12} />
+            </View>
+          </View>
         </View>
-      </ScrollView>
+      </View>
     </SafeAreaView>
   );
 }
@@ -123,51 +80,42 @@ export default function ShopDetailSkeleton() {
 const styles = StyleSheet.create({
   root: { flex: 1, backgroundColor: WHITE },
   header: {
-    flexDirection: "row",
-    alignItems: "center",
+    height: 48,
+    paddingTop: 8,
     paddingHorizontal: 16,
-    height: 58,
-    paddingBottom: 6,
+    flexDirection: "row",
+    justifyContent: "space-between",
+    alignItems: "center",
   },
   nameArea: {
-    paddingHorizontal: 16,
-    paddingTop: 16,
-    paddingBottom: 0,
-  },
-  infoArea: {
-    paddingHorizontal: 16,
-    paddingTop: 16,
-    paddingBottom: 16,
+    marginTop: 36,
+    marginHorizontal: 16,
+    height: 42,
+    flexDirection: "row",
+    justifyContent: "space-between",
+    alignItems: "flex-start",
   },
   infoRow: {
+    paddingHorizontal: 16,
+    paddingVertical: 14,
     flexDirection: "row",
     alignItems: "center",
+    gap: 12,
   },
-  divider: {
-    height: 1,
+  body: { flex: 1 },
+  infoDivider: {
+    marginHorizontal: 16,
+    height: StyleSheet.hairlineWidth,
     backgroundColor: BORDER,
-    marginVertical: 12,
   },
   tabBar: {
-    flexDirection: "row",
-  },
-  tabItem: {
-    flex: 1,
-    paddingVertical: 12,
-    alignItems: "center",
-  },
-  tabActiveUnderline: {
-    height: 2,
-    backgroundColor: BORDER,
-    width: "60%",
-    alignSelf: "center",
     marginTop: 8,
-    borderRadius: 1,
-  },
-  productRow: {
     flexDirection: "row",
-    gap: 12,
-    paddingVertical: 10,
+    borderBottomWidth: StyleSheet.hairlineWidth,
+    borderBottomColor: BORDER,
   },
-  productInfo: { flex: 1, justifyContent: "center" },
+  tab: { flex: 1, minHeight: 44, alignItems: "center", justifyContent: "center" },
+  products: { paddingHorizontal: 16, paddingTop: 16, gap: 22 },
+  productRow: { flexDirection: "row", alignItems: "center", gap: 12 },
+  productInfo: { flex: 1, gap: 10 },
 });

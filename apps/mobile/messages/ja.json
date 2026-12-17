@@ -652,10 +652,18 @@
     "copiedTitle": "コピーしました",
     "copiedMessage": "住所をクリップボードにコピーしました。",
     "loadError": "ショップ情報を読み込めません",
+    "loading": "店舗情報を読み込み中",
     "officialBadge": "✓ 公式認証",
     "copy": "コピー",
     "call": "電話",
-    "phoneCopiedMessage": "電話番号をコピーしました。"
+    "phoneCopiedMessage": "電話番号をコピーしました。",
+    "externalChannels": {
+      "title": "外部リンク",
+      "naver": "NAVERプレイス",
+      "instagram": "Instagram",
+      "sharedAccount": "ブランド共通アカウント",
+      "openError": "リンクを開けませんでした。"
+    }
   },
   "shopSearch": {
     "placeholderShop": "ショップ名・住所で検索",
