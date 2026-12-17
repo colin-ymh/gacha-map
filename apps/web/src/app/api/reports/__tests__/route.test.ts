@@ -1,4 +1,4 @@
-import { describe, it, expect, vi, beforeEach } from "vitest";
+import { afterEach, describe, it, expect, vi, beforeEach } from "vitest";
 import { NextRequest } from "next/server";
 
 vi.mock("next/headers", () => ({
@@ -11,6 +11,12 @@ vi.mock("next/headers", () => ({
 const { mockCreateClient, mockCreateAdminClient } = vi.hoisted(() => ({
   mockCreateClient: vi.fn(),
   mockCreateAdminClient: vi.fn(),
+}));
+
+const { afterResponse } = vi.hoisted(() => ({ afterResponse: vi.fn() }));
+vi.mock("next/server", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("next/server")>()),
+  after: afterResponse,
 }));
 
 vi.mock("@/lib/supabase/server", () => ({
@@ -62,6 +68,22 @@ describe("POST /api/reports", () => {
   beforeEach(() => {
     vi.clearAllMocks();
     vi.resetModules();
+  });
+  afterEach(() => vi.unstubAllEnvs());
+
+  it.each([
+    ["2026-11-18T07:59:59.999Z", 1],
+    ["2026-11-18T08:00:00.000Z", 0],
+  ])("전환 시각 기준으로 기존 Slack 발송을 선택한다 (%s)", async (created_at, deliveries) => {
+    vi.stubEnv("SUPPORT_INTAKE_REPORTS_FROM", "2026-11-18T08:00:00.000Z");
+    mockCreateClient.mockReturnValue(makeClientMock(null, { data: null, error: null }));
+    mockCreateAdminClient.mockReturnValue(
+      makeClientMock(null, { data: { id: "report-1", created_at }, error: null }),
+    );
+    const { POST } = await import("../route");
+    const res = await POST(makeRequest({ report_type: "other", content: "테스트 제보 내용입니다." }));
+    expect(res.status).toBe(201);
+    expect(afterResponse).toHaveBeenCalledTimes(deliveries);
   });
 
   it("비로그인 상태에서도 유효한 제보를 생성한다", async () => {
