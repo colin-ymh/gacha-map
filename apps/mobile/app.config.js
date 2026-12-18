@@ -69,7 +69,7 @@ module.exports = ({ config }) => {
     ...config,
     name: appName,
     slug: "gacha-map",
-    version: "2.2.0",
+    version: "2.2.1",
     orientation: "portrait",
     scheme: "gacha-map",
     userInterfaceStyle: "light",
